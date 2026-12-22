@@ -332,6 +332,7 @@
   },
   "hub": {
     "emptyList": "Hub-Liste ist leer. Füge zuerst Connect-Einträge in den Einstellungen hinzu.",
+    "goToConnect": "Zu Connect gehen",
     "emptyListGuest": "Noch keine Ech0-Instanz verbunden – hier gibt es gerade nichts zu entdecken.",
     "noAvailableInstance": "Derzeit keine erreichbaren Hub-Instanzen verfügbar.",
     "connectedCount": "Mit {count} Instanz(en) verbunden, Echos werden geladen…",
@@ -395,6 +396,7 @@
   "panelPageNav": {
     "dashboard": "Dashboard",
     "setting": "Einstellungen",
+    "theme": "Designs",
     "userCenter": "Benutzer",
     "storage": "Speicher",
     "dataManagement": "Daten",
@@ -471,10 +473,49 @@
     "status": "Status",
     "tags": "Tags"
   },
+  "publishDrawer": {
+    "title": "Neuer Echo",
+    "editTitle": "Echo bearbeiten",
+    "composeEyebrow": "Moment festhalten",
+    "editEyebrow": "Echo nachschärfen",
+    "close": "Veröffentlichungsbereich schließen",
+    "continueEdit": "Weiter bearbeiten",
+    "draftLabel": "Entwurf",
+    "editLabel": "Bearbeitung",
+    "saveDraft": "Entwurf speichern",
+    "draftSaved": "Gespeichert",
+    "draftSavedAt": "Gespeichert · {time}",
+    "draftPending": "Wird bearbeitet – Autospeichern folgt",
+    "draftEmpty": "Schreib etwas, um einen Entwurf zu behalten",
+    "draftEmptyToast": "Noch nichts zu speichern",
+    "draftSavedToast": "Entwurf für später gespeichert",
+    "updateHint": "Änderungen werden nicht als lokaler Entwurf gespeichert"
+  },
   "homeBio": {
     "tagline": "Willkommen"
   },
   "homeFooter": {},
+  "homeGallery": {
+    "title": "Lichtfenster",
+    "openImage": "Bild {index} ansehen",
+    "openMobile": "Lichtgalerie öffnen",
+    "closeMobile": "Lichtgalerie einklappen",
+    "swipeHint": "Zum Blättern seitlich wischen",
+    "reelLabel": "Galeriefotos, zum Blättern seitlich wischen",
+    "limitLabel": "Anzahl der Galeriebilder",
+    "limitTenShort": "10",
+    "limitAllShort": "Alle",
+    "limitTen": "Erste 10",
+    "limitAll": "Unbegrenzt",
+    "scrollHint": "Nach unten scrollen und die Bilder auf sich wirken lassen",
+    "waterfallLabel": "Galeriefotos, zum Ansehen nach unten scrollen",
+    "close": "Galerie schließen",
+    "previous": "Vorheriges Bild",
+    "next": "Nächstes Bild",
+    "dialogLabel": "Bildvorschau",
+    "viewOriginal": "Original-Echo ansehen",
+    "imageOnly": "Dieser Moment spricht nur durch das Bild."
+  },
   "homeFeed": {
     "noMore": "Keine weiteren Daten",
     "noMoreFiltered": "Keine weiteren Daten",
@@ -939,6 +980,37 @@
   "settingManagement": {
     "tabSystem": "Systemeinstellungen",
     "tabAccessToken": "Zugangstoken"
+  },
+  "themeSetting": {
+    "eyebrow": "Erscheinungsbild",
+    "title": "Themenstile",
+    "description": "Wähle Farben und Atmosphäre, die jede Seite mehr zu deinem Raum machen.",
+    "modeTitle": "Lichtmodus",
+    "modeDescription": "Bestimmt die Helligkeit; jeder Themenstil passt sich daran an.",
+    "modeLight": "Hell",
+    "modeSunny": "Sonnig",
+    "modeDark": "Dunkel",
+    "styleTitle": "Themenstile",
+    "styleDescription": "Ändert nur Farben und Atmosphäre. Inhalte und Layout bleiben unverändert.",
+    "galleryLabel": "Themenstil auswählen",
+    "active": "Aktiv",
+    "appliedToast": "Themenstil „{style}“ ist aktiv",
+    "choiceHint": "Deine Auswahl wird in diesem Browser gespeichert und bleibt nach dem Neuladen erhalten.",
+    "paletteLabel": "Farbvorschau",
+    "styles": {
+      "default": {
+        "name": "Standard",
+        "description": "Der ursprüngliche, warme und neutrale Look, der deine Inhalte in den Vordergrund stellt."
+      },
+      "christmas": {
+        "name": "Weihnachten",
+        "description": "Tannengrün, Stechpalmenrot und warmes Gold mit feinem Schneetreiben."
+      },
+      "frost": {
+        "name": "Erster Schnee",
+        "description": "Klares Eisblau und Frostweiß wie der erste Schneefall am Morgen."
+      }
+    }
   },
   "migrationSetting": {
     "title": "Datenimport",

@@ -58,6 +58,11 @@ const router = createRouter({
           meta: { requiresAdmin: true },
         },
         {
+          path: 'theme',
+          name: 'panel-theme',
+          component: () => import('../views/panel/modules/TheThemeSetting.vue'),
+        },
+        {
           path: 'user',
           name: 'panel-user',
           component: () => import('../views/panel/modules/TheUser.vue'),

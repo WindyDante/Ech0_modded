@@ -81,8 +81,7 @@ const searchOpenState = computed({
     emit('update:mobileSearchOpen', value)
   },
 })
-const currentHomeTab = computed<'home' | 'publish' | 'status' | 'tags' | 'hub'>(() => {
-  if (route.query.tab === 'publish') return 'publish'
+const currentHomeTab = computed<'home' | 'status' | 'tags' | 'hub'>(() => {
   if (route.query.tab === 'status') return 'status'
   if (route.query.tab === 'tags') return 'tags'
   if (route.query.tab === 'hub') return 'hub'
@@ -103,12 +102,6 @@ const items = [
     kind: 'homeTab',
   },
   { id: 'panel', to: { name: 'panel' }, labelKey: 'homeSidebar.panel', kind: 'route' },
-  {
-    id: 'publish',
-    to: { name: 'home', query: { tab: 'publish' } },
-    labelKey: 'homeSidebar.publish',
-    kind: 'homeTab',
-  },
   {
     id: 'status',
     to: { name: 'home', query: { tab: 'status' } },
@@ -131,7 +124,7 @@ const items = [
 
 const visibleItems = computed(() =>
   items.filter((item) => {
-    if (item.id === 'publish' || item.id === 'panel') return isLogin.value
+    if (item.id === 'panel') return isLogin.value
     return true
   }),
 )

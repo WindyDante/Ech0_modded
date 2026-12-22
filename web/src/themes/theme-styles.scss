@@ -1,0 +1,8 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// Copyright (C) 2025-2026 lin-snow
+// Theme style overrides.
+// Theme style overrides are assembled after the base palettes so a style can
+// tune any semantic, component or gallery token for light/sunny/dark.
+// Add a new @use line here when registering a style in themeStyles.ts.
+@use './theme-styles/christmas';
+@use './theme-styles/frost';

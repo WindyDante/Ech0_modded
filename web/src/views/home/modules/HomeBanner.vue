@@ -4,6 +4,19 @@
   <section class="home-banner" aria-label="Intro">
     <div class="home-banner__top">
       <p class="home-banner__line">{{ t('homeBio.tagline') }}</p>
+      <button
+        v-if="isLogin"
+        type="button"
+        class="home-banner__compose"
+        :aria-label="composeLabel"
+        aria-haspopup="dialog"
+        aria-controls="publish-drawer"
+        :aria-expanded="publishOpen ? 'true' : 'false'"
+        @click="emit('openPublish')"
+      >
+        <Publish class="home-banner__compose-icon" aria-hidden="true" />
+        <span>{{ composeLabel }}</span>
+      </button>
     </div>
     <div class="home-banner__meta">
       <RouterLink
@@ -26,10 +39,30 @@
 </template>
 
 <script setup lang="ts">
+import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { RouterLink } from 'vue-router'
+import { storeToRefs } from 'pinia'
 import Exclamation from '@/components/icons/exclamation.vue'
+import Publish from '@/components/icons/publish.vue'
+import { useEditorStore, useUserStore } from '@/stores'
+
+defineProps<{
+  publishOpen?: boolean
+}>()
+
+const emit = defineEmits<{
+  (event: 'openPublish'): void
+}>()
+
 const { t } = useI18n()
+const userStore = useUserStore()
+const editorStore = useEditorStore()
+const { isLogin } = storeToRefs(userStore)
+const { isUpdateMode } = storeToRefs(editorStore)
+const composeLabel = computed(() =>
+  isUpdateMode.value ? t('publishDrawer.continueEdit') : t('homeSidebar.publish'),
+)
 </script>
 
 <style scoped>
@@ -52,6 +85,59 @@ const { t } = useI18n()
   align-items: flex-start;
   justify-content: space-between;
   gap: 0.75rem;
+}
+
+.home-banner__compose {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 0.34rem;
+  height: 2rem;
+  padding: 0 0.78rem 0 0.62rem;
+  margin-top: -0.12rem;
+  font-family: var(--font-family-sans);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.035em;
+  color: var(--dialog-confirm-text-color);
+  white-space: nowrap;
+  cursor: pointer;
+  background: var(--color-accent);
+  border: 1px solid color-mix(in srgb, var(--color-accent) 82%, #fff);
+  border-radius: 9999px;
+  box-shadow: var(--shadow-soft);
+  transition:
+    transform 0.18s ease,
+    box-shadow 0.18s ease,
+    filter 0.18s ease;
+}
+
+.home-banner__compose:hover {
+  filter: brightness(1.06);
+  box-shadow: var(--shadow-md);
+  transform: translateY(-1px);
+}
+
+.home-banner__compose:active {
+  transform: translateY(0) scale(0.97);
+}
+
+.home-banner__compose:focus-visible {
+  outline: none;
+  box-shadow:
+    0 0 0 3px var(--color-focus-ring),
+    var(--shadow-soft);
+}
+
+.home-banner__compose-icon {
+  flex: none;
+  width: 0.9rem;
+  height: 0.9rem;
+}
+
+.home-banner__compose :deep(svg path) {
+  fill: currentcolor;
 }
 
 .home-banner__meta {

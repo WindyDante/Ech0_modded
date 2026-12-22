@@ -31,6 +31,7 @@ export const useEditorStore = defineStore('editorStore', () => {
   const ShowEditor = ref<boolean>(true)
   const currentMode = ref<Mode>(Mode.ECH0)
   const isSubmitting = ref<boolean>(false)
+  const publishCompletedAt = ref<number>(0)
   const session = ref<EditorSession>({ kind: 'compose' })
   const isUpdateMode = computed(() => session.value.kind === 'update')
   const updateEcho = computed(() => (session.value.kind === 'update' ? session.value.echo : null))
@@ -230,6 +231,7 @@ export const useEditorStore = defineStore('editorStore', () => {
               setMode(Mode.ECH0)
               echoStore.getTags()
               jumpToHomeTimeline()
+              publishCompletedAt.value = Date.now()
               return t('editor.publishSuccess')
             } else {
               return t('editor.publishFailed')
@@ -263,6 +265,7 @@ export const useEditorStore = defineStore('editorStore', () => {
               setMode(Mode.ECH0)
               echoStore.getTags()
               backToTimelineTab()
+              publishCompletedAt.value = Date.now()
               return t('editor.updateSuccess')
             } else if (res.code === 1 && justSyncFiles) {
               return t('editor.updateSuccessWithSync')
@@ -281,6 +284,9 @@ export const useEditorStore = defineStore('editorStore', () => {
   const handleAddOrUpdate = () => {
     handleAddOrUpdateEcho(false)
   }
+
+  /** Explicit draft save used by the publish drawer; returns the saved timestamp or null. */
+  const saveDraft = () => draft.saveDraftNow()
 
   const seedUpdateDraft = (echo: App.Api.Ech0.Echo) => {
     echoToAdd.value.content = echo.content || ''
@@ -378,6 +384,7 @@ export const useEditorStore = defineStore('editorStore', () => {
     currentMode,
 
     isSubmitting,
+    publishCompletedAt,
     session,
     isUpdateMode,
     updateEcho,
@@ -404,6 +411,7 @@ export const useEditorStore = defineStore('editorStore', () => {
     tweetToAdd: extension.tweetToAdd,
     extensionPreview: extension.extensionPreview,
     tagToAdd,
+    draftSavedAt: draft.draftSavedAt,
 
     init,
     setMode,
@@ -413,6 +421,8 @@ export const useEditorStore = defineStore('editorStore', () => {
     setSelectedCategory: files.setSelectedCategory,
     handleAddOrUpdateEcho,
     handleAddOrUpdate,
+    saveDraft,
+    hasDraftContent: draft.hasDraftContent,
     handleExitUpdateMode,
     startUpdate,
     checkEchoExtension: extension.checkEchoExtension,

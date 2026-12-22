@@ -31,6 +31,7 @@ const (
 	GET_HOT_ECHOS_SUCCESS         = "获取热门Echos成功"
 	GET_RANDOM_ECHO_SUCCESS       = "随机获取Echo成功"
 	GET_ON_THIS_DAY_ECHOS_SUCCESS = "获取那年今日Echos成功"
+	GET_GALLERY_IMAGES_SUCCESS    = "获取画廊图片成功"
 )
 
 const (

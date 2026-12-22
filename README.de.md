@@ -31,6 +31,9 @@
 
 </div>
 
+> [!IMPORTANT]
+> **Inoffizielle modifizierte Edition.** Dieses Repository ist eine unabhängige Modifikation von [Ech0](https://github.com/lin-snow/Ech0) von lin-snow und Mitwirkenden auf Basis des Upstream-Commits `1a7b7e21`. Es ist weder mit dem ursprünglichen Autor verbunden noch von ihm empfohlen. Die Änderungen stehen in [MODIFICATIONS.md](./MODIFICATIONS.md). Lizenziert unter AGPL-3.0-or-later.
+
 > Ein selbstgehosteter persönlicher Microblog, dessen Timeline geteilt, diskutiert und vollständig von dir kontrolliert werden kann.
 
 Tools wie Memos eignen sich hervorragend zum schnellen Festhalten von Gedanken. Ech0 ist für das gebaut, was danach kommt: diese Ideen auf einer persönlichen Timeline zu veröffentlichen, der andere folgen und mit der sie interagieren können.

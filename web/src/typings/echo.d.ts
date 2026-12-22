@@ -162,6 +162,21 @@ declare namespace App {
         nextCursor?: string | null
       }
 
+      type GalleryImage = {
+        id: string
+        echo_id: string
+        file_id: string
+        url: string
+        content_type?: string
+        width?: number
+        height?: number
+        sort_order: number
+        echo_content: string
+        echo_username?: string
+        echo_created_at: number
+        private: boolean
+      }
+
       type HeatMap = {
         date: string
         count: number

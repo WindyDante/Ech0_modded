@@ -1,0 +1,348 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// Copyright (C) 2025-2026 lin-snow
+// First Snow theme style.
+// First Snow style: frost-white glass, glacier blues and quiet icy glints.
+
+:root[data-theme-style='frost'].light,
+:root[data-theme-style='frost'].sunny {
+  --selection-text-color: #f8fdff;
+  --selection-bg-color: #1f6489;
+  --color-chrome-theme: #eef5fb;
+  --color-bg-canvas: #eef5fb;
+  --color-bg-surface: #fcfeff;
+  --color-bg-muted: #e2eff8;
+  --color-text-primary: #17364c;
+  --color-text-secondary: #365a73;
+  --color-text-muted: #5d7f98;
+  --color-border-subtle: #c8deed;
+  --color-border-strong: #8bb3cf;
+  --color-accent: #236c94;
+  --color-accent-soft: #d7eaf7;
+  --color-danger: #bf3f54;
+  --color-success: #167d74;
+  --color-focus-ring: rgb(35 108 148 / 32%);
+  --color-nav-active-bg: #dceef9;
+  --color-nav-active-text: #17364c;
+  --color-overlay-strong: rgb(11 42 62 / 48%);
+  --color-gallery-scrollbar: rgb(35 108 148 / 24%);
+  --color-gallery-stamp-border: #f6fcff;
+  --sunny-glow-opacity: 0;
+  --sunny-video-opacity: 0;
+
+  --dialog-confirm-text-color: #f8fcff;
+  --nav-link-active-bg: #dceef9;
+  --switch-track-off-color: #b9d2e3;
+  --switch-thumb-color: #fbfeff;
+  --md-editor-mini-shell-bg: #f4faff;
+  --md-editor-mini-shell-border: #d2e3f0;
+  --md-editor-mini-bg: #f9fcff;
+  --md-editor-mini-border: #d4e5f2;
+  --md-editor-mini-btn-bg: #fafdff;
+  --md-editor-mini-btn-border: #d3e4f0;
+  --md-editor-mini-btn-hover-bg: #edf6fd;
+  --md-editor-actions-ring-color: #d5e5f0;
+  --md-editor-actions-hover-bg: #ebf5fc;
+  --md-editor-actions-hover-border: #acc9dd;
+  --filter-search-shell-bg: #f4faff;
+  --scrollbar-thumb-bg: rgb(109 159 194 / 30%);
+
+  --frost-gleam-main: rgb(52 150 207 / 62%);
+  --frost-gleam-soft: rgb(129 174 226 / 50%);
+  --frost-crystal-color: rgb(90 170 222 / 86%);
+  --frost-crystal-glow: rgb(167 223 255 / 78%);
+
+  --gallery-panel-bg:
+    radial-gradient(125% 46% at 16% 0%, rgb(210 238 255 / 92%), transparent 62%),
+    radial-gradient(95% 40% at 100% 100%, rgb(147 197 232 / 24%), transparent 72%),
+    linear-gradient(158deg, rgb(252 254 255 / 95%) 0%, rgb(220 238 250 / 92%) 100%);
+  --gallery-panel-border: rgb(112 165 201 / 42%);
+  --gallery-panel-shadow:
+    0 28px 60px -24px rgb(29 73 104 / 34%), 0 4px 14px rgb(25 73 108 / 9%),
+    0 0 46px -12px rgb(145 211 248 / 56%), inset 0 1px 0 rgb(255 255 255 / 94%),
+    inset 0 -1px 0 rgb(119 172 207 / 22%);
+  --gallery-panel-overlay: radial-gradient(
+    60% 34% at 50% 0%,
+    rgb(255 255 255 / 46%),
+    transparent 76%
+  );
+  --gallery-heading: #1f4a68;
+  --gallery-count-bg: rgb(35 108 148 / 10%);
+  --gallery-count-border: rgb(35 108 148 / 22%);
+  --gallery-count-text: #23688f;
+  --gallery-scroll-thumb: rgb(86 144 181 / 32%);
+
+  --gallery-frame-bg: linear-gradient(145deg, #fff 0%, #e5f1fa 100%);
+  --gallery-frame-border: rgb(250 253 255 / 98%);
+  --gallery-frame-shadow:
+    0 0 0 1px rgb(103 154 190 / 24%), 0 8px 16px -7px rgb(40 85 118 / 34%),
+    0 0 20px rgb(150 213 248 / 32%), inset 0 1px 0 rgb(255 255 255 / 96%);
+  --gallery-frame-shadow-hover:
+    0 0 0 1px rgb(48 137 186 / 48%), 0 15px 24px -10px rgb(34 77 109 / 42%),
+    0 0 30px 4px rgb(137 209 250 / 68%), 0 0 60px rgb(153 190 242 / 30%),
+    inset 0 1px 0 rgb(255 255 255 / 98%);
+  --gallery-frame-shadow-focus:
+    0 0 0 2px #fbfeff, 0 0 0 4px #267fae, 0 0 32px 4px rgb(130 207 249 / 62%);
+  --gallery-frame-rim: rgb(255 255 255 / 52%);
+  --gallery-frame-rim-glow: rgb(175 224 252 / 30%);
+  --gallery-image-filter: saturate(1.045) contrast(1.012) brightness(1.015);
+  --gallery-image-filter-hover: saturate(1.085) contrast(1.025) brightness(1.035);
+
+  --gallery-polaroid-bg: #fbfeff;
+  --gallery-polaroid-border: rgb(244 251 255 / 98%);
+  --gallery-polaroid-shadow: 0 5px 10px rgb(31 77 109 / 30%), 0 0 0 1px rgb(111 163 198 / 20%);
+  --gallery-tab-bg:
+    radial-gradient(85% 75% at 32% 20%, rgb(223 246 255 / 34%), transparent 68%),
+    linear-gradient(150deg, #2b7ba4 0%, #174b6b 100%);
+  --gallery-tab-border: rgb(221 244 255 / 68%);
+  --gallery-tab-shadow:
+    0 18px 38px -13px rgb(20 66 96 / 50%), 0 6px 14px rgb(32 91 128 / 20%),
+    0 0 34px 3px rgb(133 207 247 / 52%), inset 0 1px 0 rgb(232 248 255 / 32%);
+  --gallery-tab-shadow-hover:
+    0 22px 42px -14px rgb(20 66 96 / 54%), 0 6px 14px rgb(32 91 128 / 20%),
+    0 0 42px 7px rgb(139 215 252 / 64%), inset 0 1px 0 rgb(232 248 255 / 38%);
+  --gallery-tab-shadow-focus:
+    0 0 0 3px #f6fcff, 0 0 0 5px #236c94, 0 18px 38px -13px rgb(20 66 96 / 50%);
+  --gallery-tab-chevron: #edf9ff;
+  --gallery-tab-badge-bg: linear-gradient(145deg, #65bfe7 0%, #257ba4 100%);
+  --gallery-tab-badge-text: #f7fcff;
+  --gallery-tab-badge-border: #eaf8ff;
+  --gallery-tab-badge-shadow: 0 3px 8px rgb(23 80 116 / 36%);
+
+  --gallery-drawer-bg:
+    radial-gradient(70% 42% at 4% 0%, rgb(184 228 252 / 48%), transparent 66%),
+    radial-gradient(58% 38% at 100% 15%, rgb(217 238 255 / 56%), transparent 62%),
+    radial-gradient(70% 36% at 50% 108%, rgb(147 190 230 / 24%), transparent 72%),
+    linear-gradient(165deg, #fafdff 0%, #e8f3fb 52%, #d8e9f5 100%);
+  --gallery-drawer-text: #193d56;
+  --gallery-drawer-muted: #537791;
+  --gallery-drawer-border: rgb(246 252 255 / 72%);
+  --gallery-drawer-shadow:
+    -22px 0 60px -28px rgb(19 62 93 / 46%), 0 0 50px rgb(143 210 248 / 26%),
+    inset 1px 0 0 rgb(255 255 255 / 68%);
+  --gallery-drawer-pattern: rgb(45 120 165 / 9%);
+  --gallery-drawer-count-bg: rgb(250 253 255 / 62%);
+  --gallery-drawer-count-border: rgb(47 117 159 / 24%);
+  --gallery-drawer-count-text: #215f84;
+  --gallery-drawer-chip-bg: rgb(251 254 255 / 68%);
+  --gallery-drawer-chip-border: rgb(47 117 159 / 22%);
+  --gallery-scrim: rgb(9 34 53 / 40%);
+
+  --gallery-backdrop-bg:
+    radial-gradient(60% 70% at 34% 46%, rgb(40 107 150 / 35%), transparent 72%),
+    radial-gradient(45% 55% at 78% 64%, rgb(142 183 238 / 14%), transparent 75%), rgb(7 18 28 / 90%);
+  --gallery-lightbox-panel-bg: #0d1e2e;
+  --gallery-lightbox-border: rgb(189 228 250 / 24%);
+  --gallery-lightbox-shadow:
+    0 44px 100px -32px rgb(0 0 0 / 76%), 0 0 90px -34px rgb(133 202 244 / 40%),
+    inset 0 1px 0 rgb(223 245 255 / 13%);
+  --gallery-stage-bg:
+    radial-gradient(circle at 50% 48%, rgb(48 128 180 / 30%), transparent 58%),
+    linear-gradient(152deg, #081420 0%, #11283b 48%, #081521 100%);
+  --gallery-backlight: radial-gradient(
+    circle,
+    rgb(166 223 255 / 32%) 0%,
+    rgb(117 162 236 / 11%) 42%,
+    transparent 70%
+  );
+  --gallery-photo-shadow:
+    0 0 0 1px rgb(204 235 255 / 28%), 0 26px 60px -20px rgb(0 0 0 / 72%),
+    0 0 58px rgb(130 201 243 / 28%);
+  --gallery-photo-shadow-bright:
+    0 0 0 1px rgb(210 240 255 / 40%), 0 26px 60px -20px rgb(0 0 0 / 74%),
+    0 0 78px rgb(151 213 250 / 42%);
+  --gallery-control-bg: rgb(8 24 38 / 74%);
+  --gallery-control-border: rgb(186 226 249 / 24%);
+  --gallery-control-text: #e6f6ff;
+  --gallery-control-hover-bg: rgb(31 103 145 / 92%);
+  --gallery-control-hover-border: rgb(201 235 255 / 48%);
+  --gallery-control-focus: rgb(137 210 249 / 62%);
+  --gallery-info-bg:
+    radial-gradient(110% 56% at 100% 0%, rgb(255 255 255 / 82%), transparent 62%),
+    radial-gradient(80% 45% at 0% 100%, rgb(166 211 242 / 30%), transparent 68%),
+    linear-gradient(164deg, #f9fdff 0%, #e1eff9 100%);
+  --gallery-info-heading: #173b55;
+  --gallery-info-text: #254b65;
+  --gallery-info-time: #3c6480;
+  --gallery-info-muted: #69879d;
+  --gallery-info-accent: #206d96;
+  --gallery-info-counter-soft: #7d9bb0;
+  --gallery-info-border: rgb(41 107 148 / 20%);
+  --gallery-button-bg: linear-gradient(135deg, #236f96 0%, #154a6c 100%);
+  --gallery-button-text: #f4fbff;
+  --gallery-button-border: rgb(208 237 252 / 30%);
+  --gallery-button-shadow:
+    0 12px 24px -12px rgb(19 66 98 / 60%), inset 0 1px 0 rgb(225 245 255 / 26%);
+  --gallery-button-shadow-hover:
+    0 16px 28px -12px rgb(19 66 98 / 62%), 0 0 24px rgb(135 207 248 / 32%),
+    inset 0 1px 0 rgb(225 245 255 / 30%);
+}
+
+:root[data-theme-style='frost'].dark {
+  --selection-text-color: #07141f;
+  --selection-bg-color: #9edcf7;
+  --color-chrome-theme: #0d1924;
+  --color-bg-canvas: #0d1924;
+  --color-bg-surface: #132331;
+  --color-bg-muted: #1a2e3f;
+  --color-text-primary: #eaf4fb;
+  --color-text-secondary: #c3d9e8;
+  --color-text-muted: #8faec3;
+  --color-border-subtle: #283f52;
+  --color-border-strong: #45677e;
+  --color-accent: #7dc9ef;
+  --color-accent-soft: #1b3d50;
+  --color-danger: #ff8396;
+  --color-success: #5ad6c4;
+  --color-focus-ring: rgb(125 201 239 / 40%);
+  --color-nav-active-bg: #1b374a;
+  --color-nav-active-text: #edf8ff;
+  --color-overlay-strong: rgb(0 0 0 / 58%);
+  --color-gallery-scrollbar: rgb(144 213 248 / 26%);
+  --color-gallery-stamp-border: #e8f7ff;
+
+  --dialog-confirm-text-color: #081722;
+  --nav-link-active-bg: #1b374a;
+  --switch-track-off-color: #2d465b;
+  --switch-thumb-color: #edf9ff;
+  --md-editor-mini-shell-bg: #0e1d2a;
+  --md-editor-mini-shell-border: #233b4e;
+  --md-editor-mini-bg: #122433;
+  --md-editor-mini-border: #294257;
+  --md-editor-mini-btn-bg: #142839;
+  --md-editor-mini-btn-border: #294358;
+  --md-editor-mini-btn-hover-bg: #1b3448;
+  --md-editor-actions-ring-color: #2a4357;
+  --md-editor-actions-hover-bg: #1b3245;
+  --md-editor-actions-hover-border: #45677e;
+  --filter-search-shell-bg: #112130;
+  --scrollbar-thumb-bg: rgb(128 177 211 / 26%);
+
+  --frost-gleam-main: rgb(188 233 255 / 86%);
+  --frost-gleam-soft: rgb(151 181 255 / 64%);
+  --frost-crystal-color: #eefaff;
+  --frost-crystal-glow: rgb(142 215 255 / 85%);
+
+  --gallery-panel-bg:
+    radial-gradient(125% 46% at 16% 0%, rgb(106 195 240 / 19%), transparent 62%),
+    radial-gradient(95% 40% at 100% 100%, rgb(144 157 242 / 12%), transparent 72%),
+    linear-gradient(158deg, rgb(23 43 60 / 96%) 0%, rgb(11 25 38 / 96%) 100%);
+  --gallery-panel-border: rgb(143 214 247 / 24%);
+  --gallery-panel-shadow:
+    0 28px 60px -24px rgb(0 0 0 / 70%), 0 4px 14px rgb(0 0 0 / 28%),
+    0 0 46px -12px rgb(103 188 237 / 25%), inset 0 1px 0 rgb(213 241 255 / 11%),
+    inset 0 -1px 0 rgb(0 0 0 / 35%);
+  --gallery-panel-overlay: radial-gradient(
+    60% 34% at 50% 0%,
+    rgb(165 225 255 / 14%),
+    transparent 76%
+  );
+  --gallery-heading: #e6f5ff;
+  --gallery-count-bg: rgb(125 201 239 / 12%);
+  --gallery-count-border: rgb(144 213 248 / 24%);
+  --gallery-count-text: #9bdcf8;
+  --gallery-scroll-thumb: rgb(131 197 232 / 34%);
+
+  --gallery-frame-bg: linear-gradient(145deg, #29455a 0%, #172b3e 100%);
+  --gallery-frame-border: rgb(193 232 255 / 24%);
+  --gallery-frame-shadow:
+    0 0 0 1px rgb(121 186 222 / 24%), 0 10px 18px -8px rgb(0 0 0 / 64%),
+    0 0 22px rgb(110 193 236 / 20%), inset 0 1px 0 rgb(215 241 255 / 16%);
+  --gallery-frame-shadow-hover:
+    0 0 0 1px rgb(151 217 249 / 50%), 0 16px 26px -10px rgb(0 0 0 / 68%),
+    0 0 32px 5px rgb(113 194 240 / 46%), 0 0 64px rgb(141 158 242 / 24%),
+    inset 0 1px 0 rgb(222 244 255 / 22%);
+  --gallery-frame-shadow-focus:
+    0 0 0 2px #102131, 0 0 0 4px #7dc9ef, 0 0 32px 4px rgb(113 194 240 / 46%);
+  --gallery-frame-rim: rgb(212 239 255 / 16%);
+  --gallery-frame-rim-glow: rgb(123 200 242 / 11%);
+  --gallery-image-filter: saturate(1.02) contrast(1.02) brightness(0.94);
+  --gallery-image-filter-hover: saturate(1.055) contrast(1.03) brightness(1.01);
+
+  --gallery-polaroid-bg: #1a3043;
+  --gallery-polaroid-border: rgb(198 232 252 / 30%);
+  --gallery-polaroid-shadow: 0 5px 10px rgb(0 0 0 / 48%), 0 0 0 1px rgb(128 190 224 / 20%);
+  --gallery-tab-bg:
+    radial-gradient(85% 75% at 32% 20%, rgb(206 240 255 / 22%), transparent 68%),
+    linear-gradient(150deg, rgb(35 94 127 / 97%), rgb(15 47 69 / 97%));
+  --gallery-tab-border: rgb(183 227 251 / 36%);
+  --gallery-tab-shadow:
+    0 18px 38px -13px rgb(0 0 0 / 68%), 0 6px 14px rgb(0 0 0 / 30%),
+    0 0 34px 3px rgb(104 188 236 / 34%), inset 0 1px 0 rgb(214 241 255 / 20%);
+  --gallery-tab-shadow-hover:
+    0 22px 42px -14px rgb(0 0 0 / 72%), 0 6px 14px rgb(0 0 0 / 30%),
+    0 0 42px 7px rgb(116 200 245 / 48%), inset 0 1px 0 rgb(214 241 255 / 26%);
+  --gallery-tab-shadow-focus:
+    0 0 0 3px #0e1d2b, 0 0 0 5px #7dc9ef, 0 18px 38px -13px rgb(0 0 0 / 68%);
+  --gallery-tab-chevron: #e2f5ff;
+  --gallery-tab-badge-bg: linear-gradient(145deg, #8bd5f5 0%, #3b8fb9 100%);
+  --gallery-tab-badge-text: #071a27;
+  --gallery-tab-badge-border: #112a3b;
+  --gallery-tab-badge-shadow: 0 3px 8px rgb(0 0 0 / 46%);
+
+  --gallery-drawer-bg:
+    radial-gradient(70% 42% at 4% 0%, rgb(95 181 227 / 20%), transparent 66%),
+    radial-gradient(58% 38% at 100% 15%, rgb(125 145 224 / 13%), transparent 62%),
+    radial-gradient(70% 36% at 50% 108%, rgb(79 152 197 / 17%), transparent 72%),
+    linear-gradient(165deg, #152b3e 0%, #0e2031 55%, #091724 100%);
+  --gallery-drawer-text: #e9f5ff;
+  --gallery-drawer-muted: #9bbfd4;
+  --gallery-drawer-border: rgb(173 224 250 / 22%);
+  --gallery-drawer-shadow:
+    -24px 0 60px -28px rgb(0 0 0 / 78%), 0 0 50px rgb(103 182 229 / 16%),
+    inset 1px 0 0 rgb(211 239 255 / 11%);
+  --gallery-drawer-pattern: rgb(180 225 250 / 7%);
+  --gallery-drawer-count-bg: rgb(125 201 239 / 12%);
+  --gallery-drawer-count-border: rgb(144 213 248 / 24%);
+  --gallery-drawer-count-text: #a4dff7;
+  --gallery-drawer-chip-bg: rgb(125 201 239 / 10%);
+  --gallery-drawer-chip-border: rgb(144 213 248 / 21%);
+  --gallery-scrim: rgb(2 10 17 / 62%);
+
+  --gallery-backdrop-bg:
+    radial-gradient(60% 70% at 34% 46%, rgb(38 101 143 / 28%), transparent 72%),
+    radial-gradient(45% 55% at 78% 64%, rgb(117 146 220 / 10%), transparent 75%), rgb(3 8 14 / 94%);
+  --gallery-lightbox-panel-bg: #091725;
+  --gallery-lightbox-border: rgb(164 218 248 / 23%);
+  --gallery-lightbox-shadow:
+    0 44px 100px -32px rgb(0 0 0 / 86%), 0 0 90px -34px rgb(100 184 235 / 34%),
+    inset 0 1px 0 rgb(215 241 255 / 11%);
+  --gallery-stage-bg:
+    radial-gradient(circle at 50% 48%, rgb(41 116 166 / 26%), transparent 58%),
+    linear-gradient(152deg, #07111c 0%, #102336 48%, #08131f 100%);
+  --gallery-backlight: radial-gradient(
+    circle,
+    rgb(159 222 255 / 24%) 0%,
+    rgb(121 149 234 / 10%) 42%,
+    transparent 70%
+  );
+  --gallery-photo-shadow:
+    0 0 0 1px rgb(203 235 255 / 22%), 0 26px 60px -20px rgb(0 0 0 / 84%),
+    0 0 58px rgb(107 188 236 / 26%);
+  --gallery-photo-shadow-bright:
+    0 0 0 1px rgb(207 238 255 / 32%), 0 26px 60px -20px rgb(0 0 0 / 86%),
+    0 0 78px rgb(123 201 244 / 40%);
+  --gallery-control-bg: rgb(7 20 32 / 82%);
+  --gallery-control-border: rgb(172 220 248 / 23%);
+  --gallery-control-text: #e9f7ff;
+  --gallery-control-hover-bg: rgb(30 101 145 / 92%);
+  --gallery-control-hover-border: rgb(200 233 253 / 44%);
+  --gallery-control-focus: rgb(139 212 250 / 62%);
+  --gallery-info-bg:
+    radial-gradient(110% 56% at 100% 0%, rgb(111 188 234 / 12%), transparent 62%),
+    radial-gradient(80% 45% at 0% 100%, rgb(132 150 224 / 9%), transparent 68%),
+    linear-gradient(164deg, #1a3041 0%, #0d1e2d 100%);
+  --gallery-info-heading: #e6f5ff;
+  --gallery-info-text: #d2e5f2;
+  --gallery-info-time: #bedbea;
+  --gallery-info-muted: #96b4c8;
+  --gallery-info-accent: #8bd6f7;
+  --gallery-info-counter-soft: #8ca9bc;
+  --gallery-info-border: rgb(159 211 240 / 17%);
+  --gallery-button-bg: linear-gradient(135deg, #236f96 0%, #154a6c 100%);
+  --gallery-button-text: #f4fbff;
+  --gallery-button-border: rgb(209 237 252 / 25%);
+  --gallery-button-shadow: 0 12px 24px -12px rgb(0 0 0 / 66%), inset 0 1px 0 rgb(222 244 255 / 22%);
+  --gallery-button-shadow-hover:
+    0 16px 28px -12px rgb(0 0 0 / 68%), 0 0 24px rgb(116 197 242 / 32%),
+    inset 0 1px 0 rgb(222 244 255 / 27%);
+}

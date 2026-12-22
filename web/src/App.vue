@@ -10,6 +10,7 @@ import { resolveAvatarUrl } from './service/request/shared'
 import 'vue-sonner/style.css'
 import BaseDialog from './components/common/BaseDialog.vue'
 import TheRouteProgress from './components/common/TheRouteProgress.vue'
+import ThemeAtmosphere from './components/advanced/ThemeAtmosphere.vue'
 
 import { useBaseDialog } from '@/composables/useBaseDialog'
 import { useBfCacheRestore } from '@/composables/useBfCacheRestore'
@@ -202,6 +203,7 @@ onMounted(() => {
         <component :is="Component" />
       </Transition>
     </RouterView>
+    <ThemeAtmosphere />
     <Toaster :theme="toasterTheme" position="top-right" :expand="false" richColors />
     <BaseDialog
       ref="dialogRef"

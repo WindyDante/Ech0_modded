@@ -106,6 +106,57 @@ func (echoRepository *EchoRepository) GetEchosByPage(
 	return pageResult.Items, pageResult.Total
 }
 
+// GetGalleryImages flattens the image attachments of visible Echoes into a
+// newest-first list for the homepage gallery. Only files categorized as
+// "image" are included; unused uploads and other media categories are not.
+// Preload keeps the storage URL resolver (File.AfterFind) in the loop so S3
+// and local attachments both resolve to their current public URL.
+func (echoRepository *EchoRepository) GetGalleryImages(scope model.PrivateScope) ([]model.GalleryImage, error) {
+	var echos []model.Echo
+
+	hasImage := "EXISTS (SELECT 1 FROM echo_files JOIN files ON files.id = echo_files.file_id WHERE echo_files.echo_id = echos.id AND files.category = ?)"
+	query := echoRepository.db().Model(&model.Echo{}).
+		Select("echos.id, echos.content, echos.username, echos.private, echos.created_at").
+		Where(hasImage, "image")
+	query = applyPrivateScope(query, scope, "echos.private")
+
+	if err := query.
+		Preload("EchoFiles", func(db *gorm.DB) *gorm.DB {
+			return db.Joins("JOIN files ON files.id = echo_files.file_id").
+				Where("files.category = ?", "image").
+				Order("echo_files.sort_order ASC, echo_files.id ASC")
+		}).
+		Preload("EchoFiles.File").
+		Order("echos.created_at DESC, echos.id DESC").
+		Find(&echos).Error; err != nil {
+		return nil, err
+	}
+
+	images := make([]model.GalleryImage, 0)
+	for _, echo := range echos {
+		for _, attachment := range echo.EchoFiles {
+			if attachment.File.ID == "" || attachment.File.URL == "" {
+				continue
+			}
+			images = append(images, model.GalleryImage{
+				ID:            attachment.ID,
+				EchoID:        echo.ID,
+				FileID:        attachment.File.ID,
+				URL:           attachment.File.URL,
+				ContentType:   attachment.File.ContentType,
+				Width:         attachment.File.Width,
+				Height:        attachment.File.Height,
+				SortOrder:     attachment.SortOrder,
+				EchoContent:   echo.Content,
+				EchoUsername:  echo.Username,
+				EchoCreatedAt: echo.CreatedAt,
+				Private:       echo.Private,
+			})
+		}
+	}
+	return images, nil
+}
+
 func (echoRepository *EchoRepository) GetEchosById(ctx context.Context, id string) (*model.Echo, error) {
 	cacheKey := GetEchoByIDCacheKey(id)
 	echo, err := echoRepository.cache.ReadThroughUnlessTx(

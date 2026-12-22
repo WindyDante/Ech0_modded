@@ -494,6 +494,68 @@ func (_c *MockService_GetEchosByTagId_Call) RunAndReturn(run func(ctx context.Co
 	return _c
 }
 
+// GetGalleryImages provides a mock function for the type MockService
+func (_mock *MockService) GetGalleryImages(ctx context.Context) ([]model.GalleryImage, error) {
+	ret := _mock.Called(ctx)
+
+	if len(ret) == 0 {
+		panic("no return value specified for GetGalleryImages")
+	}
+
+	var r0 []model.GalleryImage
+	var r1 error
+	if returnFunc, ok := ret.Get(0).(func(context.Context) ([]model.GalleryImage, error)); ok {
+		return returnFunc(ctx)
+	}
+	if returnFunc, ok := ret.Get(0).(func(context.Context) []model.GalleryImage); ok {
+		r0 = returnFunc(ctx)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).([]model.GalleryImage)
+		}
+	}
+	if returnFunc, ok := ret.Get(1).(func(context.Context) error); ok {
+		r1 = returnFunc(ctx)
+	} else {
+		r1 = ret.Error(1)
+	}
+	return r0, r1
+}
+
+// MockService_GetGalleryImages_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'GetGalleryImages'
+type MockService_GetGalleryImages_Call struct {
+	*mock.Call
+}
+
+// GetGalleryImages is a helper method to define mock.On call
+//   - ctx context.Context
+func (_e *MockService_Expecter) GetGalleryImages(ctx any) *MockService_GetGalleryImages_Call {
+	return &MockService_GetGalleryImages_Call{Call: _e.mock.On("GetGalleryImages", ctx)}
+}
+
+func (_c *MockService_GetGalleryImages_Call) Run(run func(ctx context.Context)) *MockService_GetGalleryImages_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		run(
+			arg0,
+		)
+	})
+	return _c
+}
+
+func (_c *MockService_GetGalleryImages_Call) Return(galleryImages []model.GalleryImage, err error) *MockService_GetGalleryImages_Call {
+	_c.Call.Return(galleryImages, err)
+	return _c
+}
+
+func (_c *MockService_GetGalleryImages_Call) RunAndReturn(run func(ctx context.Context) ([]model.GalleryImage, error)) *MockService_GetGalleryImages_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
 // GetHotEchos provides a mock function for the type MockService
 func (_mock *MockService) GetHotEchos(ctx context.Context, limit int) ([]model.Echo, error) {
 	ret := _mock.Called(ctx, limit)
@@ -1780,6 +1842,68 @@ func (_c *MockRepository_GetEchosByTagId_Call) Return(echos []model.Echo, n int6
 }
 
 func (_c *MockRepository_GetEchosByTagId_Call) RunAndReturn(run func(tagID string, page int, pageSize int, search string, scope model.PrivateScope) ([]model.Echo, int64, error)) *MockRepository_GetEchosByTagId_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// GetGalleryImages provides a mock function for the type MockRepository
+func (_mock *MockRepository) GetGalleryImages(scope model.PrivateScope) ([]model.GalleryImage, error) {
+	ret := _mock.Called(scope)
+
+	if len(ret) == 0 {
+		panic("no return value specified for GetGalleryImages")
+	}
+
+	var r0 []model.GalleryImage
+	var r1 error
+	if returnFunc, ok := ret.Get(0).(func(model.PrivateScope) ([]model.GalleryImage, error)); ok {
+		return returnFunc(scope)
+	}
+	if returnFunc, ok := ret.Get(0).(func(model.PrivateScope) []model.GalleryImage); ok {
+		r0 = returnFunc(scope)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).([]model.GalleryImage)
+		}
+	}
+	if returnFunc, ok := ret.Get(1).(func(model.PrivateScope) error); ok {
+		r1 = returnFunc(scope)
+	} else {
+		r1 = ret.Error(1)
+	}
+	return r0, r1
+}
+
+// MockRepository_GetGalleryImages_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'GetGalleryImages'
+type MockRepository_GetGalleryImages_Call struct {
+	*mock.Call
+}
+
+// GetGalleryImages is a helper method to define mock.On call
+//   - scope model.PrivateScope
+func (_e *MockRepository_Expecter) GetGalleryImages(scope any) *MockRepository_GetGalleryImages_Call {
+	return &MockRepository_GetGalleryImages_Call{Call: _e.mock.On("GetGalleryImages", scope)}
+}
+
+func (_c *MockRepository_GetGalleryImages_Call) Run(run func(scope model.PrivateScope)) *MockRepository_GetGalleryImages_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 model.PrivateScope
+		if args[0] != nil {
+			arg0 = args[0].(model.PrivateScope)
+		}
+		run(
+			arg0,
+		)
+	})
+	return _c
+}
+
+func (_c *MockRepository_GetGalleryImages_Call) Return(galleryImages []model.GalleryImage, err error) *MockRepository_GetGalleryImages_Call {
+	_c.Call.Return(galleryImages, err)
+	return _c
+}
+
+func (_c *MockRepository_GetGalleryImages_Call) RunAndReturn(run func(scope model.PrivateScope) ([]model.GalleryImage, error)) *MockRepository_GetGalleryImages_Call {
 	_c.Call.Return(run)
 	return _c
 }

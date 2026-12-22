@@ -30,6 +30,7 @@ type Service interface {
 	GetHotEchos(ctx context.Context, limit int) ([]model.Echo, error)
 	GetRandomEcho(ctx context.Context) (*model.Echo, error)
 	GetOnThisDayEchos(ctx context.Context, timezone string) ([]model.Echo, error)
+	GetGalleryImages(ctx context.Context) ([]model.GalleryImage, error)
 }
 
 type (
@@ -58,4 +59,5 @@ type Repository interface {
 	GetHotEchos(limit int, scope model.PrivateScope) ([]model.Echo, error)
 	GetRandomEcho(scope model.PrivateScope) (*model.Echo, error)
 	GetOnThisDayEchos(scope model.PrivateScope, timezone string) []model.Echo
+	GetGalleryImages(scope model.PrivateScope) ([]model.GalleryImage, error)
 }

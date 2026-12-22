@@ -71,19 +71,31 @@
       // The app theme is a user choice, not the OS preference. Resolve it before the first
       // paint so no browser surface (PWA title bar / status bar, UA canvas behind transparent
       // areas) falls back to prefers-color-scheme. Keep the map in sync with
-      // THEME_COLOR_FALLBACK in src/stores/theme.ts; that store re-syncs after hydration.
+      // THEME_COLOR_FALLBACK in src/stores/theme.ts and the preview palettes in
+      // src/themes/themeStyles.ts; the store re-syncs after hydration.
       ;(() => {
         const fallback = { light: '#f4f1ec', sunny: '#eeece6', dark: '#333333' }
+        const styleFallback = {
+          christmas: { light: '#eef5ec', sunny: '#eef5ec', dark: '#0e1a16' },
+          frost: { light: '#eef5fb', sunny: '#eef5fb', dark: '#0d1924' },
+        }
         let theme = 'light'
+        let style = 'default'
         try {
           const saved = JSON.parse(localStorage.getItem('themeMode'))
           if (saved === 'light' || saved === 'sunny' || saved === 'dark') theme = saved
+          const savedStyle = JSON.parse(localStorage.getItem('themeStyle'))
+          if (savedStyle === 'default' || savedStyle === 'christmas' || savedStyle === 'frost') {
+            style = savedStyle
+          }
         } catch {
-          // Malformed storage: fall through to the light default.
+          // Malformed storage: fall through to the default style and light mode.
         }
         document.documentElement.classList.add(theme)
+        document.documentElement.dataset.themeStyle = style
         document.documentElement.style.colorScheme = theme === 'dark' ? 'dark' : 'light'
-        document.querySelector('meta[name="theme-color"]')?.setAttribute('content', fallback[theme])
+        const color = styleFallback[style]?.[theme] ?? fallback[theme]
+        document.querySelector('meta[name="theme-color"]')?.setAttribute('content', color)
       })()
     </script>
     <meta name="generator" content="Ech0" />
@@ -139,7 +151,8 @@
         display: flex;
         justify-content: center;
         text-align: center;
-        font-family: 'Iowan Old Style', 'Palatino Linotype', 'Noto Serif SC', ui-serif, Georgia, serif;
+        font-family:
+          'Iowan Old Style', 'Palatino Linotype', 'Noto Serif SC', ui-serif, Georgia, serif;
         font-size: 42px;
         line-height: 1;
         letter-spacing: 0.06em;
@@ -178,9 +191,20 @@
         margin: 0;
         text-align: center;
         font-family:
-          'Avenir Next', 'SF Pro Text', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei',
-          ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue',
-          Arial, 'Noto Sans', sans-serif;
+          'Avenir Next',
+          'SF Pro Text',
+          'PingFang SC',
+          'Hiragino Sans GB',
+          'Microsoft YaHei',
+          ui-sans-serif,
+          system-ui,
+          -apple-system,
+          BlinkMacSystemFont,
+          'Segoe UI',
+          'Helvetica Neue',
+          Arial,
+          'Noto Sans',
+          sans-serif;
         font-size: 12px;
         letter-spacing: 0.16em;
         color: rgba(124, 93, 62, 0.82);

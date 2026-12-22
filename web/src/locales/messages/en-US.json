@@ -332,6 +332,7 @@
   },
   "hub": {
     "emptyList": "Hub list is empty. Add Connect entries in settings first.",
+    "goToConnect": "Go to Connect",
     "emptyListGuest": "No Ech0 instances connected yet — nothing to explore here for now.",
     "noAvailableInstance": "No available Hub instances can be connected right now.",
     "connectedCount": "Connected to {count} instance(s), loading Echos...",
@@ -395,6 +396,7 @@
   "panelPageNav": {
     "dashboard": "Dashboard",
     "setting": "Settings",
+    "theme": "Themes",
     "userCenter": "Users",
     "storage": "Storage",
     "dataManagement": "Data",
@@ -471,10 +473,49 @@
     "status": "Status",
     "tags": "Tags"
   },
+  "publishDrawer": {
+    "title": "New Echo",
+    "editTitle": "Edit Echo",
+    "composeEyebrow": "Catch the moment",
+    "editEyebrow": "Polish an earlier Echo",
+    "close": "Close publish drawer",
+    "continueEdit": "Continue editing",
+    "draftLabel": "Draft",
+    "editLabel": "Editing",
+    "saveDraft": "Save draft",
+    "draftSaved": "Draft saved",
+    "draftSavedAt": "Saved · {time}",
+    "draftPending": "Editing — autosave is on its way",
+    "draftEmpty": "Start writing to keep a draft",
+    "draftEmptyToast": "Nothing to save yet",
+    "draftSavedToast": "Draft saved for later",
+    "updateHint": "Edits aren't stored as a local draft"
+  },
   "homeBio": {
     "tagline": "Welcome"
   },
   "homeFooter": {},
+  "homeGallery": {
+    "title": "Lightbox",
+    "openImage": "View image {index}",
+    "openMobile": "Open lightbox gallery",
+    "closeMobile": "Collapse lightbox gallery",
+    "swipeHint": "Swipe through the frames",
+    "reelLabel": "Gallery photos, swipe sideways to browse",
+    "limitLabel": "Number of gallery photos to show",
+    "limitTenShort": "10",
+    "limitAllShort": "All",
+    "limitTen": "First 10",
+    "limitAll": "Unlimited",
+    "scrollHint": "Scroll down to wander through the frames",
+    "waterfallLabel": "Gallery photos, scroll down to browse",
+    "close": "Close gallery",
+    "previous": "Previous image",
+    "next": "Next image",
+    "dialogLabel": "Image preview",
+    "viewOriginal": "View original Echo",
+    "imageOnly": "This moment speaks through the image alone."
+  },
   "homeFeed": {
     "noMore": "No more data",
     "noMoreFiltered": "No more data",
@@ -939,6 +980,37 @@
   "settingManagement": {
     "tabSystem": "System Settings",
     "tabAccessToken": "Access Tokens"
+  },
+  "themeSetting": {
+    "eyebrow": "Appearance studio",
+    "title": "Theme styles",
+    "description": "Pick a palette and atmosphere that make every page feel more like your own space.",
+    "modeTitle": "Light mode",
+    "modeDescription": "Sets the overall brightness; each theme style adapts to it.",
+    "modeLight": "Light",
+    "modeSunny": "Sunny",
+    "modeDark": "Dark",
+    "styleTitle": "Theme styles",
+    "styleDescription": "Changes only colors and atmosphere. Your content and layout stay exactly the same.",
+    "galleryLabel": "Choose a theme style",
+    "active": "In use",
+    "appliedToast": "Switched to the {style} theme",
+    "choiceHint": "Your choices are saved in this browser and survive a refresh.",
+    "paletteLabel": "Color palette preview",
+    "styles": {
+      "default": {
+        "name": "Default",
+        "description": "The original warm, neutral look that stays out of your content's way."
+      },
+      "christmas": {
+        "name": "Christmas",
+        "description": "Pine greens, holly reds and warm golden lights with a dusting of snow."
+      },
+      "frost": {
+        "name": "First Snow",
+        "description": "Clear ice blues and frost whites, like the first snowfall at dawn."
+      }
+    }
   },
   "migrationSetting": {
     "title": "Data Import",

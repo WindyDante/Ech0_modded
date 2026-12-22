@@ -19,18 +19,16 @@
                 @open-chat="chatLauncherOpen = true"
               />
             </aside>
-            <div
-              v-if="activeTab === 'publish'"
-              class="home-content-block home-content-block--publish"
-            >
-              <TheEditor />
-            </div>
-            <div v-else-if="activeTab === 'tags'" class="home-content-block">
+            <div v-if="activeTab === 'tags'" class="home-content-block">
               <TheTagsManager />
             </div>
 
             <template v-else-if="activeTab === 'home'">
-              <HomeBanner :class="{ 'home-banner--mobile-hidden': shouldHideBannerOnMobile }" />
+              <HomeBanner
+                :class="{ 'home-banner--mobile-hidden': shouldHideBannerOnMobile }"
+                :publish-open="publishDrawerOpen"
+                @open-publish="openPublishDrawer"
+              />
 
               <TheEchos compact :scroll-target="mainColumn" />
             </template>
@@ -65,6 +63,8 @@
         </aside>
       </div>
     </div>
+    <HomeGallery v-if="activeTab === 'home'" />
+    <ThePublishDrawer v-model="publishDrawerOpen" />
     <TheCommandPalette v-model="paletteOpen" />
     <TheChatLauncher v-model="chatLauncherOpen" />
   </div>
@@ -74,13 +74,14 @@
 import HomeHeader from './HomeHeader.vue'
 import HomeBanner from './HomeBanner.vue'
 import HomeSidebarNav from './HomeSidebarNav.vue'
+import HomeGallery from './gallery/HomeGallery.vue'
 import TheFilter from './TheFilter.vue'
 import TheEchos from './TheEchos.vue'
 import TheCommandPalette from './TheCommandPalette.vue'
 import TheChatLauncher from './TheChatLauncher.vue'
 import { defineAsyncComponent, onMounted, ref, onBeforeUnmount, computed, watch } from 'vue'
 import { useEchoStore, useUserStore, useSettingStore, useConnectStore } from '@/stores'
-import { useRoute } from 'vue-router'
+import { useRoute, useRouter } from 'vue-router'
 import { storeToRefs } from 'pinia'
 import {
   TheCommentWidget,
@@ -90,7 +91,8 @@ import {
 } from '@/components/advanced/widget'
 
 const route = useRoute()
-const TheEditor = defineAsyncComponent(() => import('./TheEditor.vue'))
+const router = useRouter()
+const ThePublishDrawer = defineAsyncComponent(() => import('./ThePublishDrawer.vue'))
 const TheTagsManager = defineAsyncComponent(() => import('./TheEditor/TheTagsManager.vue'))
 const HubPage = defineAsyncComponent(() => import('@/views/hub/modules/HubPage.vue'))
 
@@ -102,8 +104,8 @@ const { isLogin } = storeToRefs(userStore)
 const { AgentSetting } = storeToRefs(settingStore)
 const { searchingMode, isFilteringMode } = storeToRefs(echoStore)
 const mobileSearchOpen = ref(false)
-const activeTab = computed<'home' | 'publish' | 'status' | 'tags' | 'hub'>(() => {
-  if (route.query.tab === 'publish' && isLogin.value) return 'publish'
+const publishDrawerOpen = ref(false)
+const activeTab = computed<'home' | 'status' | 'tags' | 'hub'>(() => {
   if (route.query.tab === 'status') return 'status'
   if (route.query.tab === 'tags') return 'tags'
   if (route.query.tab === 'hub') return 'hub'
@@ -112,6 +114,35 @@ const activeTab = computed<'home' | 'publish' | 'status' | 'tags' | 'hub'>(() =>
 const shouldHideBannerOnMobile = computed(
   () => mobileSearchOpen.value || searchingMode.value || isFilteringMode.value,
 )
+
+const openPublishDrawer = () => {
+  if (!isLogin.value) return
+  publishDrawerOpen.value = true
+}
+
+const stripPublishQuery = () => {
+  if (route.name !== 'home' || route.query.tab !== 'publish') return
+  const query = { ...route.query }
+  delete query.tab
+  void router.replace({ name: 'home', query }).catch(() => undefined)
+}
+
+// The publish entry lives in the welcome banner now. Keep legacy links,
+// onboarding and “edit Echo” callers working by translating ?tab=publish into
+// an open drawer and then removing the old query flag from the URL.
+watch(
+  [() => route.query.tab, isLogin],
+  ([tab, loggedIn]) => {
+    if (tab !== 'publish') return
+    if (loggedIn) publishDrawerOpen.value = true
+    stripPublishQuery()
+  },
+  { immediate: true },
+)
+
+watch(isLogin, (loggedIn) => {
+  if (!loggedIn) publishDrawerOpen.value = false
+})
 
 // Start the (potentially slow) connect lookup before the status widgets mount,
 // so it never queues behind the AI Recent request on the status page.
@@ -315,26 +346,10 @@ onBeforeUnmount(() => {
   width: 100%;
 }
 
-.home-content-block--publish {
-  padding-inline: 0;
-}
-
 .home-status-widgets {
   display: flex;
   flex-direction: column;
   gap: 0.75rem;
-}
-
-@media (width >= 768px) {
-  .home-content-block--publish {
-    padding-inline: 1.75rem;
-  }
-}
-
-@media (width >= 1024px) {
-  .home-content-block--publish {
-    padding-inline: 2rem;
-  }
 }
 
 .home-aside--mobile {

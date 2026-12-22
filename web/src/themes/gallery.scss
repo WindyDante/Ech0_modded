@@ -1,0 +1,356 @@
+// Homepage gallery palette. Themes only swap these custom properties; the
+// gallery components keep one structure while colours, glows and surfaces
+// follow the active light / sunny / dark theme.
+:root {
+  --gallery-panel-bg:
+    radial-gradient(125% 46% at 16% 0%, rgb(255 232 183 / 82%), transparent 62%),
+    radial-gradient(95% 40% at 100% 100%, rgb(238 169 97 / 24%), transparent 72%),
+    linear-gradient(158deg, rgb(255 249 237 / 94%) 0%, rgb(250 230 201 / 88%) 100%);
+  --gallery-panel-border: rgb(216 155 96 / 46%);
+  --gallery-panel-shadow:
+    0 28px 60px -24px rgb(112 62 26 / 42%), 0 4px 14px rgb(109 63 30 / 9%),
+    0 0 46px -12px rgb(255 177 92 / 46%), inset 0 1px 0 rgb(255 255 255 / 90%),
+    inset 0 -1px 0 rgb(214 156 101 / 22%);
+  --gallery-panel-overlay: radial-gradient(
+    60% 34% at 50% 0%,
+    rgb(255 197 116 / 22%),
+    transparent 76%
+  );
+  --gallery-heading: #57351f;
+  --gallery-count-bg: rgb(190 111 52 / 11%);
+  --gallery-count-border: rgb(183 113 61 / 18%);
+  --gallery-count-text: #8d4e25;
+  --gallery-scroll-thumb: rgb(175 110 61 / 34%);
+
+  --gallery-frame-bg: linear-gradient(145deg, #fffdf7 0%, #ffeccf 100%);
+  --gallery-frame-border: rgb(255 249 237 / 95%);
+  --gallery-frame-shadow:
+    0 0 0 1px rgb(176 108 56 / 18%), 0 8px 16px -7px rgb(96 52 21 / 38%),
+    0 0 20px rgb(255 178 92 / 26%), inset 0 1px 0 rgb(255 255 255 / 92%);
+  --gallery-frame-shadow-hover:
+    0 0 0 1px rgb(224 147 78 / 44%), 0 15px 24px -10px rgb(91 48 18 / 46%),
+    0 0 30px 4px rgb(255 168 79 / 56%), 0 0 60px rgb(255 188 112 / 26%),
+    inset 0 1px 0 rgb(255 255 255 / 96%);
+  --gallery-frame-shadow-focus:
+    0 0 0 2px #fff7e7, 0 0 0 4px rgb(188 102 42 / 78%), 0 0 32px 4px rgb(255 168 79 / 52%);
+  --gallery-frame-rim: rgb(255 250 235 / 36%);
+  --gallery-frame-rim-glow: rgb(255 205 139 / 16%);
+  --gallery-image-filter: saturate(1.035) contrast(1.01) sepia(0.035);
+  --gallery-image-filter-hover: saturate(1.07) contrast(1.025) brightness(1.035) sepia(0.02);
+
+  --gallery-polaroid-bg: #fffaf0;
+  --gallery-polaroid-border: rgb(255 250 238 / 96%);
+  --gallery-polaroid-shadow: 0 5px 10px rgb(77 40 15 / 32%), 0 0 0 1px rgb(145 87 43 / 14%);
+
+  --gallery-tab-bg:
+    radial-gradient(85% 75% at 32% 20%, rgb(255 249 230 / 96%), transparent 68%),
+    linear-gradient(150deg, rgb(255 241 218 / 96%), rgb(243 196 142 / 94%));
+  --gallery-tab-border: rgb(255 243 224 / 96%);
+  --gallery-tab-shadow:
+    0 18px 38px -13px rgb(93 48 19 / 52%), 0 6px 14px rgb(105 59 24 / 18%),
+    0 0 34px 3px rgb(255 172 88 / 54%), inset 0 1px 0 rgb(255 255 255 / 94%);
+  --gallery-tab-shadow-hover:
+    0 22px 42px -14px rgb(93 48 19 / 56%), 0 6px 14px rgb(105 59 24 / 18%),
+    0 0 42px 7px rgb(255 172 88 / 62%), inset 0 1px 0 rgb(255 255 255 / 96%);
+  --gallery-tab-shadow-focus:
+    0 0 0 3px #fff7e8, 0 0 0 5px #b9622b, 0 18px 38px -13px rgb(93 48 19 / 52%);
+  --gallery-tab-chevron: #8c4d28;
+  --gallery-tab-badge-bg: linear-gradient(145deg, #cb7737 0%, #93431e 100%);
+  --gallery-tab-badge-text: #fff9ec;
+  --gallery-tab-badge-border: #fff4df;
+  --gallery-tab-badge-shadow: 0 3px 8px rgb(111 54 19 / 38%);
+
+  --gallery-drawer-bg:
+    radial-gradient(70% 42% at 4% 0%, rgb(247 176 98 / 42%), transparent 66%),
+    radial-gradient(58% 38% at 100% 15%, rgb(255 219 154 / 54%), transparent 62%),
+    radial-gradient(70% 36% at 50% 108%, rgb(226 142 74 / 27%), transparent 72%),
+    linear-gradient(165deg, #fff9ef 0%, #f9e5ca 52%, #f2d4b0 100%);
+  --gallery-drawer-text: #4f2f1b;
+  --gallery-drawer-muted: #87634a;
+  --gallery-drawer-border: rgb(255 248 235 / 55%);
+  --gallery-drawer-shadow:
+    -22px 0 60px -28px rgb(83 42 16 / 55%), 0 0 50px rgb(255 178 92 / 22%),
+    inset 1px 0 0 rgb(255 255 255 / 55%);
+  --gallery-drawer-pattern: rgb(152 89 39 / 11%);
+  --gallery-drawer-count-bg: rgb(255 249 235 / 52%);
+  --gallery-drawer-count-border: rgb(153 88 41 / 22%);
+  --gallery-drawer-count-text: #874a23;
+  --gallery-drawer-chip-bg: rgb(255 250 238 / 62%);
+  --gallery-drawer-chip-border: rgb(153 88 41 / 22%);
+  --gallery-scrim: rgb(55 32 16 / 30%);
+
+  --gallery-backdrop-bg:
+    radial-gradient(60% 70% at 34% 46%, rgb(137 78 38 / 38%), transparent 72%),
+    radial-gradient(45% 55% at 78% 64%, rgb(222 141 69 / 14%), transparent 75%), rgb(25 15 10 / 88%);
+  --gallery-lightbox-panel-bg: #2b1a11;
+  --gallery-lightbox-border: rgb(255 211 153 / 20%);
+  --gallery-lightbox-shadow:
+    0 44px 100px -32px rgb(0 0 0 / 72%), 0 0 90px -34px rgb(244 160 78 / 48%),
+    inset 0 1px 0 rgb(255 232 199 / 12%);
+  --gallery-stage-bg:
+    radial-gradient(circle at 50% 48%, rgb(206 130 66 / 32%), transparent 58%),
+    linear-gradient(152deg, #25160f 0%, #362116 48%, #24150e 100%);
+  --gallery-backlight: radial-gradient(
+    circle,
+    rgb(255 185 105 / 30%) 0%,
+    rgb(241 152 77 / 11%) 42%,
+    transparent 70%
+  );
+  --gallery-photo-shadow:
+    0 0 0 1px rgb(255 230 191 / 28%), 0 26px 60px -20px rgb(0 0 0 / 70%),
+    0 0 58px rgb(241 157 76 / 24%);
+  --gallery-photo-shadow-bright:
+    0 0 0 1px rgb(255 230 191 / 38%), 0 26px 60px -20px rgb(0 0 0 / 72%),
+    0 0 78px rgb(246 170 91 / 38%);
+  --gallery-control-bg: rgb(37 21 13 / 62%);
+  --gallery-control-border: rgb(255 226 184 / 22%);
+  --gallery-control-text: #ffe8c6;
+  --gallery-control-hover-bg: rgb(152 81 38 / 88%);
+  --gallery-control-hover-border: rgb(255 222 170 / 44%);
+  --gallery-control-focus: rgb(255 190 112 / 62%);
+  --gallery-info-bg:
+    radial-gradient(110% 56% at 100% 0%, rgb(255 255 255 / 78%), transparent 62%),
+    radial-gradient(80% 45% at 0% 100%, rgb(246 201 137 / 34%), transparent 68%),
+    linear-gradient(164deg, #fffaf0 0%, #f9e8cf 100%);
+  --gallery-info-heading: #4b3020;
+  --gallery-info-text: #523524;
+  --gallery-info-time: #73482d;
+  --gallery-info-muted: #9a775f;
+  --gallery-info-accent: #9a5a2d;
+  --gallery-info-counter-soft: #a9876d;
+  --gallery-info-border: rgb(159 99 54 / 20%);
+  --gallery-button-bg: linear-gradient(135deg, #ad5626 0%, #91401c 100%);
+  --gallery-button-text: #fff8ea;
+  --gallery-button-border: rgb(255 226 190 / 28%);
+  --gallery-button-shadow:
+    0 12px 24px -12px rgb(117 55 20 / 62%), inset 0 1px 0 rgb(255 238 212 / 28%);
+  --gallery-button-shadow-hover:
+    0 16px 28px -12px rgb(117 55 20 / 62%), 0 0 24px rgb(243 157 78 / 30%),
+    inset 0 1px 0 rgb(255 238 212 / 30%);
+}
+
+// Sunny: softer almond / toasted oat version of the warm light palette.
+:root.sunny {
+  --gallery-panel-bg:
+    radial-gradient(125% 46% at 16% 0%, rgb(255 233 201 / 82%), transparent 62%),
+    radial-gradient(95% 40% at 100% 100%, rgb(214 177 132 / 22%), transparent 72%),
+    linear-gradient(158deg, rgb(255 248 238 / 93%) 0%, rgb(240 225 207 / 90%) 100%);
+  --gallery-panel-border: rgb(183 151 113 / 48%);
+  --gallery-panel-shadow:
+    0 28px 60px -24px rgb(96 70 44 / 40%), 0 4px 14px rgb(96 72 48 / 9%),
+    0 0 46px -12px rgb(240 190 126 / 42%), inset 0 1px 0 rgb(255 255 255 / 88%),
+    inset 0 -1px 0 rgb(189 158 122 / 22%);
+  --gallery-panel-overlay: radial-gradient(
+    60% 34% at 50% 0%,
+    rgb(255 203 138 / 18%),
+    transparent 76%
+  );
+  --gallery-heading: #4d3a2a;
+  --gallery-count-bg: rgb(139 115 85 / 12%);
+  --gallery-count-border: rgb(139 115 85 / 22%);
+  --gallery-count-text: #73583f;
+  --gallery-scroll-thumb: rgb(139 115 85 / 38%);
+
+  --gallery-frame-bg: linear-gradient(145deg, #fffdf8 0%, #f5e2ca 100%);
+  --gallery-frame-border: rgb(255 251 242 / 95%);
+  --gallery-frame-shadow:
+    0 0 0 1px rgb(143 112 78 / 20%), 0 8px 16px -7px rgb(87 60 34 / 34%),
+    0 0 20px rgb(238 190 128 / 28%), inset 0 1px 0 rgb(255 255 255 / 90%);
+  --gallery-frame-shadow-hover:
+    0 0 0 1px rgb(169 133 92 / 45%), 0 15px 24px -10px rgb(87 58 32 / 42%),
+    0 0 30px 4px rgb(231 186 127 / 48%), 0 0 60px rgb(244 209 159 / 25%),
+    inset 0 1px 0 rgb(255 255 255 / 94%);
+  --gallery-frame-shadow-focus:
+    0 0 0 2px #fffaf0, 0 0 0 4px rgb(149 111 76 / 72%), 0 0 32px 4px rgb(229 183 123 / 46%);
+  --gallery-frame-rim: rgb(255 252 244 / 40%);
+  --gallery-frame-rim-glow: rgb(240 194 135 / 14%);
+
+  --gallery-polaroid-bg: #fffaf2;
+  --gallery-polaroid-border: rgb(255 251 242 / 96%);
+  --gallery-polaroid-shadow: 0 5px 10px rgb(80 56 31 / 28%), 0 0 0 1px rgb(122 93 65 / 15%);
+
+  --gallery-tab-bg:
+    radial-gradient(85% 75% at 32% 20%, rgb(255 250 238 / 96%), transparent 68%),
+    linear-gradient(150deg, rgb(255 243 226 / 96%), rgb(232 199 157 / 95%));
+  --gallery-tab-border: rgb(255 248 235 / 96%);
+  --gallery-tab-shadow:
+    0 18px 38px -13px rgb(88 57 29 / 46%), 0 6px 14px rgb(96 67 38 / 16%),
+    0 0 34px 3px rgb(235 190 128 / 48%), inset 0 1px 0 rgb(255 255 255 / 92%);
+  --gallery-tab-shadow-hover:
+    0 22px 42px -14px rgb(88 57 29 / 50%), 0 6px 14px rgb(96 67 38 / 16%),
+    0 0 42px 7px rgb(235 190 128 / 58%), inset 0 1px 0 rgb(255 255 255 / 95%);
+  --gallery-tab-shadow-focus:
+    0 0 0 3px #fff9ee, 0 0 0 5px #9a7551, 0 18px 38px -13px rgb(88 57 29 / 46%);
+  --gallery-tab-chevron: #806049;
+  --gallery-tab-badge-bg: linear-gradient(145deg, #b38657 0%, #855d3d 100%);
+  --gallery-tab-badge-text: #fffaf0;
+  --gallery-tab-badge-border: #f9eddc;
+  --gallery-tab-badge-shadow: 0 3px 8px rgb(83 58 33 / 35%);
+
+  --gallery-drawer-bg:
+    radial-gradient(70% 42% at 4% 0%, rgb(240 193 137 / 38%), transparent 66%),
+    radial-gradient(58% 38% at 100% 15%, rgb(255 226 182 / 52%), transparent 62%),
+    radial-gradient(70% 36% at 50% 108%, rgb(214 171 128 / 25%), transparent 72%),
+    linear-gradient(165deg, #fffbf4 0%, #f4e5cf 52%, #ead6bb 100%);
+  --gallery-drawer-text: #4d3a2b;
+  --gallery-drawer-muted: #856b55;
+  --gallery-drawer-border: rgb(255 248 237 / 55%);
+  --gallery-drawer-shadow:
+    -22px 0 60px -28px rgb(76 56 35 / 50%), 0 0 50px rgb(230 184 125 / 22%),
+    inset 1px 0 0 rgb(255 255 255 / 55%);
+  --gallery-drawer-pattern: rgb(123 97 68 / 10%);
+  --gallery-drawer-count-bg: rgb(255 251 242 / 56%);
+  --gallery-drawer-count-border: rgb(139 115 85 / 24%);
+  --gallery-drawer-count-text: #725a44;
+  --gallery-drawer-chip-bg: rgb(255 252 244 / 64%);
+  --gallery-drawer-chip-border: rgb(139 115 85 / 24%);
+  --gallery-scrim: rgb(46 34 22 / 30%);
+
+  --gallery-info-bg:
+    radial-gradient(110% 56% at 100% 0%, rgb(255 255 255 / 72%), transparent 62%),
+    radial-gradient(80% 45% at 0% 100%, rgb(232 197 154 / 34%), transparent 68%),
+    linear-gradient(164deg, #fffaf2 0%, #f4e6d1 100%);
+  --gallery-info-heading: #4b392c;
+  --gallery-info-text: #534237;
+  --gallery-info-time: #735a47;
+  --gallery-info-muted: #8f7762;
+  --gallery-info-accent: #8b6a4a;
+  --gallery-info-counter-soft: #a58d76;
+  --gallery-info-border: rgb(139 112 82 / 22%);
+  --gallery-button-bg: linear-gradient(135deg, #946744 0%, #7f593b 100%);
+  --gallery-button-text: #fffaf1;
+  --gallery-button-shadow:
+    0 12px 24px -12px rgb(82 57 33 / 58%), inset 0 1px 0 rgb(255 238 214 / 28%);
+  --gallery-button-shadow-hover:
+    0 16px 28px -12px rgb(82 57 33 / 58%), 0 0 24px rgb(224 176 116 / 30%),
+    inset 0 1px 0 rgb(255 238 214 / 30%);
+}
+
+// Dark: low-lit espresso room with amber lamps; photos glow rather than a
+// bright cream card pasted on the dark canvas.
+:root.dark {
+  --gallery-panel-bg:
+    radial-gradient(125% 46% at 16% 0%, rgb(230 158 89 / 18%), transparent 62%),
+    radial-gradient(95% 40% at 100% 100%, rgb(201 132 71 / 10%), transparent 72%),
+    linear-gradient(158deg, rgb(45 33 27 / 95%) 0%, rgb(31 24 20 / 94%) 100%);
+  --gallery-panel-border: rgb(204 153 101 / 22%);
+  --gallery-panel-shadow:
+    0 28px 60px -24px rgb(0 0 0 / 68%), 0 4px 14px rgb(0 0 0 / 28%),
+    0 0 46px -12px rgb(240 151 72 / 24%), inset 0 1px 0 rgb(255 229 194 / 10%),
+    inset 0 -1px 0 rgb(0 0 0 / 35%);
+  --gallery-panel-overlay: radial-gradient(
+    60% 34% at 50% 0%,
+    rgb(242 163 81 / 14%),
+    transparent 76%
+  );
+  --gallery-heading: #f5e1c8;
+  --gallery-count-bg: rgb(240 166 91 / 12%);
+  --gallery-count-border: rgb(233 174 114 / 20%);
+  --gallery-count-text: #f0bd86;
+  --gallery-scroll-thumb: rgb(224 164 105 / 34%);
+
+  --gallery-frame-bg: linear-gradient(145deg, #4a3529 0%, #2e211a 100%);
+  --gallery-frame-border: rgb(255 221 177 / 18%);
+  --gallery-frame-shadow:
+    0 0 0 1px rgb(222 155 92 / 22%), 0 10px 18px -8px rgb(0 0 0 / 62%),
+    0 0 22px rgb(242 155 75 / 20%), inset 0 1px 0 rgb(255 224 185 / 15%);
+  --gallery-frame-shadow-hover:
+    0 0 0 1px rgb(239 177 109 / 48%), 0 16px 26px -10px rgb(0 0 0 / 66%),
+    0 0 32px 5px rgb(245 161 77 / 44%), 0 0 64px rgb(245 168 88 / 22%),
+    inset 0 1px 0 rgb(255 233 207 / 20%);
+  --gallery-frame-shadow-focus:
+    0 0 0 2px #3a291f, 0 0 0 4px rgb(239 177 109 / 78%), 0 0 32px 4px rgb(245 161 77 / 44%);
+  --gallery-frame-rim: rgb(255 222 180 / 16%);
+  --gallery-frame-rim-glow: rgb(255 178 102 / 10%);
+  --gallery-image-filter: saturate(1.02) contrast(1.02) brightness(0.93) sepia(0.03);
+  --gallery-image-filter-hover: saturate(1.06) contrast(1.03) brightness(1.01) sepia(0.015);
+
+  --gallery-polaroid-bg: #3d2b21;
+  --gallery-polaroid-border: rgb(255 222 182 / 24%);
+  --gallery-polaroid-shadow: 0 5px 10px rgb(0 0 0 / 48%), 0 0 0 1px rgb(236 172 107 / 16%);
+
+  --gallery-tab-bg:
+    radial-gradient(85% 75% at 32% 20%, rgb(255 221 167 / 22%), transparent 68%),
+    linear-gradient(150deg, rgb(59 42 32 / 96%), rgb(37 27 22 / 96%));
+  --gallery-tab-border: rgb(235 178 117 / 24%);
+  --gallery-tab-shadow:
+    0 18px 38px -13px rgb(0 0 0 / 68%), 0 6px 14px rgb(0 0 0 / 30%),
+    0 0 34px 3px rgb(238 150 69 / 32%), inset 0 1px 0 rgb(255 229 194 / 14%);
+  --gallery-tab-shadow-hover:
+    0 22px 42px -14px rgb(0 0 0 / 72%), 0 6px 14px rgb(0 0 0 / 30%),
+    0 0 42px 7px rgb(242 162 80 / 46%), inset 0 1px 0 rgb(255 229 194 / 18%);
+  --gallery-tab-shadow-focus:
+    0 0 0 3px #241914, 0 0 0 5px #e1a05e, 0 18px 38px -13px rgb(0 0 0 / 68%);
+  --gallery-tab-chevron: #f1c38f;
+  --gallery-tab-badge-bg: linear-gradient(145deg, #e3a15d 0%, #ad6534 100%);
+  --gallery-tab-badge-text: #24160f;
+  --gallery-tab-badge-border: #2a1c15;
+  --gallery-tab-badge-shadow: 0 3px 8px rgb(0 0 0 / 45%);
+
+  --gallery-drawer-bg:
+    radial-gradient(70% 42% at 4% 0%, rgb(231 150 77 / 18%), transparent 66%),
+    radial-gradient(58% 38% at 100% 15%, rgb(207 136 74 / 12%), transparent 62%),
+    radial-gradient(70% 36% at 50% 108%, rgb(211 131 67 / 12%), transparent 72%),
+    linear-gradient(165deg, #2a211c 0%, #211915 55%, #191310 100%);
+  --gallery-drawer-text: #f5e2ca;
+  --gallery-drawer-muted: #bb9b7f;
+  --gallery-drawer-border: rgb(232 178 117 / 18%);
+  --gallery-drawer-shadow:
+    -24px 0 60px -28px rgb(0 0 0 / 78%), 0 0 50px rgb(232 151 77 / 16%),
+    inset 1px 0 0 rgb(255 226 187 / 10%);
+  --gallery-drawer-pattern: rgb(255 214 160 / 6%);
+  --gallery-drawer-count-bg: rgb(240 166 91 / 12%);
+  --gallery-drawer-count-border: rgb(233 174 114 / 20%);
+  --gallery-drawer-count-text: #f0bd86;
+  --gallery-drawer-chip-bg: rgb(240 166 91 / 10%);
+  --gallery-drawer-chip-border: rgb(233 174 114 / 18%);
+  --gallery-scrim: rgb(8 5 3 / 58%);
+
+  --gallery-backdrop-bg:
+    radial-gradient(60% 70% at 34% 46%, rgb(111 63 32 / 28%), transparent 72%),
+    radial-gradient(45% 55% at 78% 64%, rgb(202 126 62 / 10%), transparent 75%), rgb(10 7 5 / 92%);
+  --gallery-lightbox-panel-bg: #1b1411;
+  --gallery-lightbox-border: rgb(239 184 124 / 18%);
+  --gallery-lightbox-shadow:
+    0 44px 100px -32px rgb(0 0 0 / 86%), 0 0 90px -34px rgb(232 146 71 / 32%),
+    inset 0 1px 0 rgb(255 228 191 / 10%);
+  --gallery-stage-bg:
+    radial-gradient(circle at 50% 48%, rgb(186 112 57 / 22%), transparent 58%),
+    linear-gradient(152deg, #17100d 0%, #251912 48%, #160f0c 100%);
+  --gallery-backlight: radial-gradient(
+    circle,
+    rgb(255 181 103 / 18%) 0%,
+    rgb(235 144 73 / 8%) 42%,
+    transparent 70%
+  );
+  --gallery-photo-shadow:
+    0 0 0 1px rgb(255 222 180 / 20%), 0 26px 60px -20px rgb(0 0 0 / 82%),
+    0 0 58px rgb(235 146 69 / 22%);
+  --gallery-photo-shadow-bright:
+    0 0 0 1px rgb(255 222 180 / 28%), 0 26px 60px -20px rgb(0 0 0 / 84%),
+    0 0 78px rgb(240 157 78 / 32%);
+  --gallery-control-bg: rgb(28 18 13 / 78%);
+  --gallery-control-border: rgb(238 183 123 / 20%);
+  --gallery-control-text: #f8dfbd;
+  --gallery-control-hover-bg: rgb(126 68 34 / 90%);
+  --gallery-control-hover-border: rgb(245 199 142 / 40%);
+  --gallery-control-focus: rgb(255 187 111 / 62%);
+  --gallery-info-bg:
+    radial-gradient(110% 56% at 100% 0%, rgb(240 164 91 / 10%), transparent 62%),
+    radial-gradient(80% 45% at 0% 100%, rgb(219 137 73 / 8%), transparent 68%),
+    linear-gradient(164deg, #34271f 0%, #221a16 100%);
+  --gallery-info-heading: #f5e4cf;
+  --gallery-info-text: #ead6be;
+  --gallery-info-time: #e6c5a1;
+  --gallery-info-muted: #b69a82;
+  --gallery-info-accent: #f0b77e;
+  --gallery-info-counter-soft: #a98b73;
+  --gallery-info-border: rgb(228 173 113 / 16%);
+  --gallery-button-bg: linear-gradient(135deg, #a65c2d 0%, #8b4723 100%);
+  --gallery-button-text: #fff6e8;
+  --gallery-button-border: rgb(255 225 186 / 22%);
+  --gallery-button-shadow: 0 12px 24px -12px rgb(0 0 0 / 65%), inset 0 1px 0 rgb(255 235 208 / 22%);
+  --gallery-button-shadow-hover:
+    0 16px 28px -12px rgb(0 0 0 / 68%), 0 0 24px rgb(240 156 79 / 30%),
+    inset 0 1px 0 rgb(255 235 208 / 24%);
+}

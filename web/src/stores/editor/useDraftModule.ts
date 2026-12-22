@@ -56,10 +56,12 @@ export function useDraftModule(deps: DraftModuleDeps) {
 
   const isRestoringDraft = ref<boolean>(false)
   const hasBoundDraftFlushListeners = ref<boolean>(false)
+  const draftSavedAt = ref<number | null>(null)
   let draftTimer: ReturnType<typeof setTimeout> | null = null
 
   const clearLocalDraft = () => {
     localStg.removeItem(EDITOR_DRAFT_STORAGE_KEY)
+    draftSavedAt.value = null
   }
 
   const hasDraftContent = () => {
@@ -90,15 +92,21 @@ export function useDraftModule(deps: DraftModuleDeps) {
     )
   }
 
-  const saveDraftNow = () => {
-    if (isRestoringDraft.value || isUpdateMode.value) return
+  /**
+   * Writes the current compose session to local storage immediately.
+   * Returns the persisted timestamp, or null when there is nothing to keep
+   * (empty compose, restoring, or an update session that must not overwrite a draft).
+   */
+  const saveDraftNow = (): number | null => {
+    if (isRestoringDraft.value || isUpdateMode.value) return null
     if (!hasDraftContent()) {
       clearLocalDraft()
-      return
+      return null
     }
 
+    const savedAt = Date.now()
     const draft: EditorDraft = {
-      savedAt: Date.now(),
+      savedAt,
       echoToAdd: {
         content: echoToAdd.value.content || '',
         private: !!echoToAdd.value.private,
@@ -139,6 +147,8 @@ export function useDraftModule(deps: DraftModuleDeps) {
       tagToAdd: Array.isArray(tagToAdd.value) ? [...tagToAdd.value] : [],
     }
     localStg.setItem(EDITOR_DRAFT_STORAGE_KEY, draft)
+    draftSavedAt.value = savedAt
+    return savedAt
   }
 
   const scheduleSaveDraft = () => {
@@ -200,6 +210,7 @@ export function useDraftModule(deps: DraftModuleDeps) {
             statusId: draft.tweetToAdd?.statusId || '',
           }
           tagToAdd.value = Array.isArray(draft.tagToAdd) ? [...draft.tagToAdd] : []
+          draftSavedAt.value = draft.savedAt
           theToast.info(t('editor.restoreDraftRecovered'))
         } finally {
           isRestoringDraft.value = false
@@ -244,6 +255,7 @@ export function useDraftModule(deps: DraftModuleDeps) {
 
   return {
     isRestoringDraft,
+    draftSavedAt,
     clearLocalDraft,
     hasDraftContent,
     saveDraftNow,

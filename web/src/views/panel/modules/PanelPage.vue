@@ -100,6 +100,7 @@ import Extension from '@/components/icons/extension.vue'
 import Others from '@/components/icons/theothers.vue'
 import Dashboard from '@/components/icons/dashboard.vue'
 import Setting from '@/components/icons/setting.vue'
+import Contrast from '@/components/icons/contrast.vue'
 import Storage from '@/components/icons/storage.vue'
 import Data from '@/components/icons/data.vue'
 import Sso from '@/components/icons/sso.vue'
@@ -131,6 +132,12 @@ const navItems = computed(() => {
       adminOnly: true,
     },
     { path: '/panel/setting', labelKey: 'panelPageNav.setting', icon: Setting, adminOnly: true },
+    {
+      path: '/panel/theme',
+      labelKey: 'panelPageNav.theme',
+      icon: Contrast,
+      adminOnly: false,
+    },
     {
       path: '/panel/user',
       labelKey: 'panelPageNav.userCenter',

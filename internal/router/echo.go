@@ -50,6 +50,14 @@ func registerEcho(api *apiRegistry, h *handler.Bundle, revoker authService.Token
 	}, h.EchoHandler.GetAllTags)
 
 	api.route(optional(revoker), huma.Operation{
+		OperationID: "echo-gallery-images",
+		Method:      http.MethodGet,
+		Path:        "/echo/gallery",
+		Summary:     "获取画廊图片",
+		Tags:        []string{"Echo"},
+	}, h.EchoHandler.GetGalleryImages)
+
+	api.route(optional(revoker), huma.Operation{
 		OperationID: "echo-list",
 		Method:      http.MethodPost,
 		Path:        "/echo/query",

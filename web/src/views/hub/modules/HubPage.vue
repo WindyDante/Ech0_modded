@@ -82,7 +82,19 @@
                 </span>
               </div>
             </div>
-            <p class="hub-empty-text">{{ emptyMessage }}</p>
+            <p class="hub-empty-text">
+              <span>{{ emptyMessage }}</span>
+              <button
+                v-if="showConnectShortcut"
+                type="button"
+                class="hub-empty-connect-btn"
+                :aria-label="t('hub.goToConnect')"
+                v-tooltip="t('hub.goToConnect')"
+                @click="goToConnect"
+              >
+                <Open class="w-4 h-4" />
+              </button>
+            </p>
           </div>
         </TheSketchFrame>
       </div>
@@ -113,6 +125,7 @@ import BaseButton from '@/components/common/BaseButton.vue'
 import TheSketchFrame from '@/components/common/TheSketchFrame.vue'
 import TheLoadingIndicator from '@/components/common/TheLoadingIndicator.vue'
 import Arrow from '@/components/icons/arrow.vue'
+import Open from '@/components/icons/open.vue'
 import TheBackTop from '@/components/advanced/TheBackTop.vue'
 import TheHubEcho from '@/components/advanced/echo/cards/TheHubEcho.vue'
 import { onMounted, watch, computed, ref, onBeforeUnmount, nextTick } from 'vue'
@@ -167,6 +180,12 @@ const emptyMessage = computed(() => {
   if (emptyReason.value === 'no-instances') return t('hub.noAvailableInstance')
   return t('hub.noEchoes')
 })
+
+const showConnectShortcut = computed(() => isLogin.value && emptyReason.value === 'no-connects')
+
+const goToConnect = () => {
+  void router.push({ name: 'panel-extension' })
+}
 
 const mainColumn = ref<HTMLElement | null>(null)
 const sentinelRef = ref<HTMLElement | null>(null)
@@ -427,6 +446,35 @@ onBeforeUnmount(() => {
   line-height: 1.5;
   color: var(--color-text-secondary);
   text-wrap: pretty;
+}
+
+.hub-empty-connect-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.25rem;
+  height: 1.25rem;
+  margin-left: 0.125rem;
+  padding: 0;
+  color: var(--color-accent);
+  vertical-align: middle;
+  cursor: pointer;
+  border-radius: var(--radius-xs);
+  opacity: 0.78;
+  transition:
+    opacity 0.15s ease,
+    transform 0.15s ease;
+}
+
+.hub-empty-connect-btn:hover {
+  opacity: 1;
+  transform: translateX(-2px);
+}
+
+.hub-empty-connect-btn:focus-visible {
+  opacity: 1;
+  outline: none;
+  box-shadow: 0 0 0 2px var(--color-focus-ring);
 }
 
 .hub-dynamic-scroller {

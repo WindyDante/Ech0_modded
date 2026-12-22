@@ -234,6 +234,12 @@ func (echoService *EchoService) GetOnThisDayEchos(ctx context.Context, timezone 
 	return echoService.hydrateReactions(ctx, echoService.echoRepository.GetOnThisDayEchos(echoService.privateScope(ctx), timezone))
 }
 
+// GetGalleryImages returns every image attached to an Echo the caller may
+// read. The repository applies the same audience scope as the timeline.
+func (echoService *EchoService) GetGalleryImages(ctx context.Context) ([]model.GalleryImage, error) {
+	return echoService.echoRepository.GetGalleryImages(echoService.privateScope(ctx))
+}
+
 // UpdateEcho persists the edit and returns the stored record, mirroring PostEcho.
 func (echoService *EchoService) UpdateEcho(ctx context.Context, echo *model.Echo) (*model.Echo, error) {
 	userid := viewer.MustFromContext(ctx).UserID()

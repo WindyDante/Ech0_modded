@@ -332,6 +332,7 @@
   },
   "hub": {
     "emptyList": "Hub一覧は空です。設定から Connect を追加してください～",
+    "goToConnect": "Connect へ移動",
     "emptyListGuest": "まだ他の Ech0 とつながっていないので、他の Echo は探せません～",
     "noAvailableInstance": "現在 Hub に接続可能なインスタンスはありません。",
     "connectedCount": "{count} 個のインスタンスに接続しました。Echo の読み込みを開始します",
@@ -395,6 +396,7 @@
   "panelPageNav": {
     "dashboard": "ダッシュボード",
     "setting": "環境設定",
+    "theme": "テーマ",
     "userCenter": "ユーザーセンター",
     "storage": "ストレージ管理",
     "dataManagement": "データ管理",
@@ -471,10 +473,49 @@
     "status": "ステータス",
     "tags": "タグ"
   },
+  "publishDrawer": {
+    "title": "新しい Echo",
+    "editTitle": "Echo を編集",
+    "composeEyebrow": "いまを記す",
+    "editEyebrow": "Echo を整える",
+    "close": "投稿パネルを閉じる",
+    "continueEdit": "編集を続ける",
+    "draftLabel": "下書き",
+    "editLabel": "編集中",
+    "saveDraft": "下書きを保存",
+    "draftSaved": "保存しました",
+    "draftSavedAt": "保存済み · {time}",
+    "draftPending": "編集中 – まもなく自動保存",
+    "draftEmpty": "内容を書くと下書きを保存できます",
+    "draftEmptyToast": "保存する内容がまだありません",
+    "draftSavedToast": "下書きを保存しました。あとで再開できます",
+    "updateHint": "更新内容はローカル下書きに保存されません"
+  },
   "homeBio": {
     "tagline": "ようこそ"
   },
   "homeFooter": {},
+  "homeGallery": {
+    "title": "光影",
+    "openImage": "画像 {index} を表示",
+    "openMobile": "ギャラリーを開く",
+    "closeMobile": "ギャラリーを閉じる",
+    "swipeHint": "左右にスワイプして、光をたどる",
+    "reelLabel": "ギャラリー写真。左右にスワイプして閲覧",
+    "limitLabel": "ギャラリーの表示枚数",
+    "limitTenShort": "10件",
+    "limitAllShort": "すべて",
+    "limitTen": "先頭 10 件",
+    "limitAll": "制限なし",
+    "scrollHint": "下へスクロールして、光をたどる",
+    "waterfallLabel": "ギャラリー写真。下へスクロールして閲覧",
+    "close": "ギャラリーを閉じる",
+    "previous": "前の画像",
+    "next": "次の画像",
+    "dialogLabel": "画像プレビュー",
+    "viewOriginal": "元の Echo を見る",
+    "imageOnly": "この瞬間は、画像だけが語りかけます。"
+  },
   "homeFeed": {
     "noMore": "これ以上データはありません",
     "noMoreFiltered": "これ以上データはありません",
@@ -939,6 +980,37 @@
   "settingManagement": {
     "tabSystem": "システム設定",
     "tabAccessToken": "アクセストークン"
+  },
+  "themeSetting": {
+    "eyebrow": "外観スタジオ",
+    "title": "テーマスタイル",
+    "description": "好きな配色と雰囲気を選んで、どのページも自分らしい空間に。",
+    "modeTitle": "明るさモード",
+    "modeDescription": "画面の明るさの基調を決めます。テーマスタイルはこの上に重なります。",
+    "modeLight": "ライト",
+    "modeSunny": "サニー",
+    "modeDark": "ダーク",
+    "styleTitle": "テーマスタイル",
+    "styleDescription": "配色と雰囲気だけを変えます。内容やレイアウトはそのままです。",
+    "galleryLabel": "テーマスタイルを選択",
+    "active": "使用中",
+    "appliedToast": "「{style}」テーマに切り替えました",
+    "choiceHint": "選択はこのブラウザに保存され、再読み込み後も維持されます。",
+    "paletteLabel": "配色プレビュー",
+    "styles": {
+      "default": {
+        "name": "デフォルト",
+        "description": "温かみのあるニュートラルな元の佇まい。内容を邪魔しません。"
+      },
+      "christmas": {
+        "name": "クリスマス",
+        "description": "松の緑、柊の赤、暖かな金色の灯りに、細かな雪が舞います。"
+      },
+      "frost": {
+        "name": "初雪",
+        "description": "氷の青と霜の白。夜明けに降る最初の雪のような透明感。"
+      }
+    }
   },
   "migrationSetting": {
     "title": "データインポート",

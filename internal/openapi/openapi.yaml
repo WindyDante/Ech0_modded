@@ -828,6 +828,38 @@ components:
           format: int64
           type: integer
       type: object
+    GalleryImage:
+      additionalProperties: true
+      properties:
+        content_type:
+          type: string
+        echo_content:
+          type: string
+        echo_created_at:
+          format: int64
+          type: integer
+        echo_id:
+          type: string
+        echo_username:
+          type: string
+        file_id:
+          type: string
+        height:
+          format: int64
+          type: integer
+        id:
+          type: string
+        private:
+          type: boolean
+        sort_order:
+          format: int64
+          type: integer
+        url:
+          type: string
+        width:
+          format: int64
+          type: integer
+      type: object
     GetPresignURLDto:
       additionalProperties: true
       properties:
@@ -1772,6 +1804,28 @@ components:
         data:
           items:
             $ref: "#/components/schemas/Echo"
+          type:
+            - array
+            - "null"
+        error_code:
+          type: string
+        message_key:
+          type: string
+        message_params:
+          additionalProperties: {}
+          type: object
+        msg:
+          type: string
+      type: object
+    ResultListGalleryImage:
+      additionalProperties: true
+      properties:
+        code:
+          format: int64
+          type: integer
+        data:
+          items:
+            $ref: "#/components/schemas/GalleryImage"
           type:
             - array
             - "null"
@@ -3208,6 +3262,25 @@ paths:
         - bearerAuth:
             - echo:write
       summary: 更新 Echo
+      tags:
+        - Echo
+  /echo/gallery:
+    get:
+      operationId: echo-gallery-images
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ResultListGalleryImage"
+          description: OK
+        default:
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorBody"
+          description: Error
+      summary: 获取画廊图片
       tags:
         - Echo
   /echo/hot:

@@ -11,6 +11,13 @@ export async function fetchQueryEchos(params: App.Api.Ech0.EchoQueryParams) {
   })
 }
 
+export async function fetchGetGalleryImages() {
+  return request<App.Api.Ech0.GalleryImage[]>({
+    url: `/echo/gallery`,
+    method: 'GET',
+  })
+}
+
 export async function fetchGetEchosByPage(searchParams: App.Api.Ech0.ParamsByPagination) {
   return request<App.Api.Ech0.PaginationResult>({
     url: `/echo/page`,

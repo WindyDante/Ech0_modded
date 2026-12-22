@@ -54,6 +54,7 @@ type (
 	}
 	GetRandomEchoInput struct{}
 	GetAllTagsInput    struct{}
+	GalleryImagesInput struct{}
 	CreateTagInput     struct {
 		Body model.CreateTagDto
 	}
@@ -71,6 +72,7 @@ type (
 	EchoOutput     = commonModel.Result[*model.Echo]
 	EchoListOutput = commonModel.Result[[]model.Echo]
 	EchoPageOutput = commonModel.Result[commonModel.PageQueryResult[[]model.Echo]]
+	GalleryOutput  = commonModel.Result[[]model.GalleryImage]
 	TagOutput      = commonModel.Result[*model.Tag]
 	TagListOutput  = commonModel.Result[[]model.Tag]
 	EmptyOutput    = commonModel.Result[any]
@@ -128,6 +130,14 @@ func (echoHandler *EchoHandler) GetEchoById(ctx context.Context, in *EchoIDInput
 		return EchoOutput{}, err
 	}
 	return commonModel.OK(echo, commonModel.GET_ECHO_BY_ID_SUCCESS), nil
+}
+
+func (echoHandler *EchoHandler) GetGalleryImages(ctx context.Context, _ *GalleryImagesInput) (GalleryOutput, error) {
+	images, err := echoHandler.echoService.GetGalleryImages(ctx)
+	if err != nil {
+		return GalleryOutput{}, err
+	}
+	return commonModel.OK(images, commonModel.GET_GALLERY_IMAGES_SUCCESS), nil
 }
 
 func (echoHandler *EchoHandler) QueryEchos(ctx context.Context, in *QueryEchosInput) (EchoPageOutput, error) {

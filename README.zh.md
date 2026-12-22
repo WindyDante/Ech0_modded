@@ -33,6 +33,9 @@
 
 
 
+> [!IMPORTANT]
+> **非官方魔改版。** 本仓库是基于 [lin-snow/Ech0](https://github.com/lin-snow/Ech0)（上游提交 `1a7b7e21`）制作的独立修改版，与原项目作者不存在隶属、合作或背书关系。具体改动见 [MODIFICATIONS.md](./MODIFICATIONS.md)，沿用 AGPL-3.0-or-later 许可。
+
 > 自托管个人微博客：你的时间线可以被分享、讨论，同时数据完全由你掌控。
 
 像 Memos 这样的工具非常适合快速记录想法。Ech0 更关注“记录之后”的阶段：把内容发布到个人时间线，让更多人可以持续关注和互动。

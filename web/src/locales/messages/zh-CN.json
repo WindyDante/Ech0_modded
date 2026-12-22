@@ -332,6 +332,7 @@
   },
   "hub": {
     "emptyList": "Hub列表为空，请到设置中添加Connect吧~",
+    "goToConnect": "前往 Connect",
     "emptyListGuest": "这里还没有连接其他 Ech0，暂时探测不到别人的 Echo～",
     "noAvailableInstance": "当前Hub暂无可连接的实例。",
     "connectedCount": "成功连接 {count} 个实例，开始加载 Echos",
@@ -395,6 +396,7 @@
   "panelPageNav": {
     "dashboard": "控制台",
     "setting": "偏好设置",
+    "theme": "主题风格",
     "userCenter": "用户中心",
     "storage": "存储管理",
     "dataManagement": "数据管理",
@@ -471,10 +473,49 @@
     "status": "状态",
     "tags": "标签"
   },
+  "publishDrawer": {
+    "title": "发布动态",
+    "editTitle": "更新动态",
+    "composeEyebrow": "记录此刻",
+    "editEyebrow": "修订旧章",
+    "close": "关闭发布抽屉",
+    "continueEdit": "继续编辑",
+    "draftLabel": "草稿",
+    "editLabel": "编辑中",
+    "saveDraft": "暂存草稿",
+    "draftSaved": "已暂存",
+    "draftSavedAt": "已暂存 · {time}",
+    "draftPending": "编辑中，稍后自动暂存",
+    "draftEmpty": "写下内容后即可暂存",
+    "draftEmptyToast": "还没有可暂存的内容",
+    "draftSavedToast": "草稿已暂存，下次打开可以恢复",
+    "updateHint": "更新模式不会覆盖本地草稿"
+  },
   "homeBio": {
     "tagline": "欢迎光临"
   },
   "homeFooter": {},
+  "homeGallery": {
+    "title": "光影",
+    "openImage": "查看第 {index} 张图片",
+    "openMobile": "打开光影画廊",
+    "closeMobile": "收起光影画廊",
+    "swipeHint": "左右滑动，拾起一帧光影",
+    "reelLabel": "光影照片，可左右滑动浏览",
+    "limitLabel": "光影显示数量",
+    "limitTenShort": "10 条",
+    "limitAllShort": "不限",
+    "limitTen": "10 条",
+    "limitAll": "不限制",
+    "scrollHint": "向下滚动，慢慢拾起光影",
+    "waterfallLabel": "光影照片，可向下滚动浏览",
+    "close": "关闭画廊",
+    "previous": "上一张",
+    "next": "下一张",
+    "dialogLabel": "图片预览",
+    "viewOriginal": "查看原动态",
+    "imageOnly": "这一刻，只用画面说话。"
+  },
   "homeFeed": {
     "noMore": "没有更多数据了",
     "noMoreFiltered": "没有更多数据了",
@@ -939,6 +980,37 @@
   "settingManagement": {
     "tabSystem": "系统设置",
     "tabAccessToken": "访问令牌"
+  },
+  "themeSetting": {
+    "eyebrow": "外观工坊",
+    "title": "主题风格",
+    "description": "挑一套喜欢的配色与氛围，让每个页面都更像你的空间。",
+    "modeTitle": "光线模式",
+    "modeDescription": "决定画面的明暗基调，主题风格会在此基础上变化。",
+    "modeLight": "浅色",
+    "modeSunny": "暖阳",
+    "modeDark": "深色",
+    "styleTitle": "主题风格",
+    "styleDescription": "只改变配色与氛围，不会改动你的内容与布局。",
+    "galleryLabel": "选择主题风格",
+    "active": "使用中",
+    "appliedToast": "已切换为「{style}」主题",
+    "choiceHint": "选择会自动保存在当前浏览器，刷新后仍然生效。",
+    "paletteLabel": "配色预览",
+    "styles": {
+      "default": {
+        "name": "默认",
+        "description": "温暖中性的原始面貌，耐看、不抢内容。"
+      },
+      "christmas": {
+        "name": "圣诞",
+        "description": "松针绿、冬青红与暖金灯光，空气里飘着细碎的雪。"
+      },
+      "frost": {
+        "name": "初雪",
+        "description": "冰蓝与霜白的清透气息，像清晨落下的第一场雪。"
+      }
+    }
   },
   "migrationSetting": {
     "title": "数据导入",

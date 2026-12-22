@@ -4,30 +4,76 @@
 import { defineStore } from 'pinia'
 import { ref } from 'vue'
 import { localStg } from '@/utils/storage'
+import {
+  DEFAULT_THEME_STYLE,
+  isThemeStyleId,
+  type ThemeMode,
+  type ThemeStyleId,
+} from '@/themes/themeStyles'
 
-export type ThemeMode = 'light' | 'dark' | 'sunny'
-type ThemeType = 'light' | 'dark' | 'sunny'
+export type { ThemeMode, ThemeStyleId } from '@/themes/themeStyles'
+
+const THEME_MODES: ThemeMode[] = ['light', 'sunny', 'dark']
 const THEME_COLOR_META_NAME = 'theme-color'
-const THEME_COLOR_FALLBACK: Record<ThemeType, string> = {
+const THEME_COLOR_FALLBACK: Record<ThemeMode, string> = {
   light: '#f4f1ec',
   dark: '#333333',
   sunny: '#eeece6',
 }
 
+const isThemeMode = (value: unknown): value is ThemeMode =>
+  value === 'light' || value === 'sunny' || value === 'dark'
+
 export const useThemeStore = defineStore('themeStore', () => {
   const savedThemeMode = localStg.getItem('themeMode')
   const savedTheme = localStg.getItem('theme')
+  const savedThemeStyle = localStg.getItem('themeStyle')
 
-  const mode = ref<ThemeMode>(
-    savedThemeMode === 'light' || savedThemeMode === 'dark' || savedThemeMode === 'sunny'
-      ? savedThemeMode
-      : 'light',
+  const mode = ref<ThemeMode>(isThemeMode(savedThemeMode) ? savedThemeMode : 'light')
+  const theme = ref<ThemeMode>(isThemeMode(savedTheme) ? savedTheme : 'light')
+  // Orthogonal to light/sunny/dark: a style paints its own palette and seasonal
+  // atmosphere while the mode continues to control brightness.
+  const style = ref<ThemeStyleId>(
+    isThemeStyleId(savedThemeStyle) ? savedThemeStyle : DEFAULT_THEME_STYLE,
   )
-  const theme = ref<ThemeType>(
-    savedTheme === 'light' || savedTheme === 'dark' || savedTheme === 'sunny'
-      ? savedTheme
-      : 'light',
-  )
+
+  let isTransitioning = false
+
+  type ViewTransitionLike = {
+    ready: Promise<void>
+    finished: Promise<void>
+    updateCallbackDone?: Promise<void>
+  }
+
+  const runThemeTransition = async (applyChange: () => void) => {
+    if (isTransitioning) return
+
+    const prefersReducedMotion =
+      typeof window !== 'undefined' &&
+      typeof window.matchMedia === 'function' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    const startViewTransition =
+      typeof document !== 'undefined'
+        ? (
+            document as Document & {
+              startViewTransition?: (callback: () => void) => ViewTransitionLike
+            }
+          ).startViewTransition?.bind(document)
+        : undefined
+
+    if (prefersReducedMotion || !startViewTransition) {
+      applyChange()
+      return
+    }
+
+    isTransitioning = true
+    try {
+      const transition = startViewTransition(applyChange)
+      await transition.finished
+    } finally {
+      isTransitioning = false
+    }
+  }
 
   const applyThemeToggle = () => {
     if (mode.value === 'light') {
@@ -37,66 +83,25 @@ export const useThemeStore = defineStore('themeStore', () => {
     } else {
       mode.value = 'light'
     }
-
     applyTheme()
-    localStg.setItem('themeMode', mode.value)
   }
 
-  let isTransitioning = false
+  const toggleTheme = () => runThemeTransition(applyThemeToggle)
 
-  const toggleTheme = async () => {
-    if (isTransitioning) return
-
-    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-
-    type ViewTransitionLike = {
-      ready: Promise<void>
-      finished: Promise<void>
-      updateCallbackDone?: Promise<void>
-    }
-    const startViewTransition = (
-      document as Document & {
-        startViewTransition?: (callback: () => void) => ViewTransitionLike
-      }
-    ).startViewTransition?.bind(document)
-
-    if (prefersReducedMotion || !startViewTransition) {
-      applyThemeToggle()
-      return
-    }
-
-    isTransitioning = true
-    try {
-      const transition = startViewTransition(() => {
-        applyThemeToggle()
-      })
-      await transition.finished
-    } finally {
-      isTransitioning = false
-    }
+  const setMode = (nextMode: ThemeMode) => {
+    if (!isThemeMode(nextMode) || nextMode === mode.value) return Promise.resolve()
+    return runThemeTransition(() => {
+      mode.value = nextMode
+      applyTheme()
+    })
   }
 
-  const applyTheme = () => {
-    switch (mode.value) {
-      case 'light':
-        theme.value = 'light'
-        break
-      case 'dark':
-        theme.value = 'dark'
-        break
-      case 'sunny':
-        theme.value = 'sunny'
-        break
-    }
-
-    const rootEl = document.documentElement
-    rootEl.classList.remove('light', 'dark', 'sunny')
-    rootEl.classList.add(theme.value)
-    // The chosen theme can differ from the OS preference; mirror it onto color-scheme so
-    // native scrollbars, form controls and the UA canvas follow the app, not the device.
-    rootEl.style.colorScheme = theme.value === 'dark' ? 'dark' : 'light'
-    syncThemeColorMeta()
-    localStg.setItem('theme', theme.value)
+  const setThemeStyle = (nextStyle: ThemeStyleId) => {
+    if (!isThemeStyleId(nextStyle) || nextStyle === style.value) return Promise.resolve()
+    return runThemeTransition(() => {
+      style.value = nextStyle
+      applyTheme()
+    })
   }
 
   const syncThemeColorMeta = () => {
@@ -123,6 +128,22 @@ export const useThemeStore = defineStore('themeStore', () => {
     })
   }
 
+  const applyTheme = () => {
+    theme.value = mode.value
+
+    const rootEl = document.documentElement
+    rootEl.classList.remove(...THEME_MODES)
+    rootEl.classList.add(theme.value)
+    rootEl.dataset.themeStyle = style.value
+    // The chosen theme can differ from the OS preference; mirror it onto color-scheme so
+    // native scrollbars, form controls and the UA canvas follow the app, not the device.
+    rootEl.style.colorScheme = theme.value === 'dark' ? 'dark' : 'light'
+    syncThemeColorMeta()
+    localStg.setItem('theme', theme.value)
+    localStg.setItem('themeMode', mode.value)
+    localStg.setItem('themeStyle', style.value)
+  }
+
   const init = () => {
     applyTheme()
   }
@@ -130,7 +151,10 @@ export const useThemeStore = defineStore('themeStore', () => {
   return {
     theme,
     mode,
+    style,
     toggleTheme,
+    setMode,
+    setThemeStyle,
     applyTheme,
     init,
   }
